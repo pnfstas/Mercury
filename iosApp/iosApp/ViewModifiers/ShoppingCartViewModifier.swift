@@ -65,6 +65,12 @@ struct ShoppingCartViewModifier: ViewModifier {
                                             .foregroundStyle(.black)
                                             .background(cartUIState.productId == viewModel.selectedCartItem?.productId ? Color.cyan : Color.clear)
                                             .font(.custom("Arial", size: 12).weight(.regular))
+                                            .highPriorityGesture(
+                                                TapGesture(count: 1)
+                                                    .onEnded {
+                                                        viewModel.updateSelectedCartItem(cartUIState)
+                                                    }
+                                            )
                                         }
                                     }
                                 }

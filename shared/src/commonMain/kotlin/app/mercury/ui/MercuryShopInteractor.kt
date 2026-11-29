@@ -171,8 +171,8 @@ class MercuryShopInteractor(private val mercuryShopRepository: MercuryShopReposi
             val newOrderUIState : OrderUIState? = mercuryShopRepository.ordersDao.getOne(id = orderId)?.toOrderUIState(it.items)
             newOrderUIState?.let {
                 val orderItems : List<OrderItemEntity> = it.items.map { it.toOrderItemEntity(orderId) }
-                mercuryShopRepository.orderItemsDao.upsertAll(orderItems)
-                it
+                val size : Int = mercuryShopRepository.orderItemsDao.upsertAll(orderItems).size
+                if(orderItems.size == size) it else null
             }
 		}
 	}

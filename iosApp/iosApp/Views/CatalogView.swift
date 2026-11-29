@@ -55,6 +55,12 @@ struct CatalogView: View {
                     .foregroundStyle(.black)
                     .background(.clear)
                     .font(.custom("Arial", size: 12).weight(.regular))
+                    .highPriorityGesture(
+                        TapGesture(count: 1)
+                            .onEnded {
+                                viewModel.updateSelectedProduct(element)
+                            }
+                    )
                 }
             }
         }

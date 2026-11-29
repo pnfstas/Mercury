@@ -51,6 +51,12 @@ enum AppScreens : Hashable, CaseIterable {
     }
  }
 
+extension String {
+    func trimmed() -> String {
+        return self.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}
+
 extension Date {
     private static let defaultDateFormatter : DateFormatter = {
         let dateFormatter = DateFormatter()
@@ -160,10 +166,18 @@ final class MercuryShopViewModel {
     var taskObserveOrderUIStates : Task<Void, Never>? = nil
     var navigationPath : [AppScreens] = []
     var currentScreen : AppScreens = AppScreens.main
-    var currentOrder : OrderUIState? = nil
+    var currentOrder : OrderUIState? = nil {
+        didSet {
+            guard let currentOrder else { return }
+            self.isOrderEditable = currentOrder.id == 0
+        }
+    }
+    var selectedProduct : ProductUIStateTuple? = nil
+    var searchedProduct : ProductUIStateTuple? = nil
     var selectedCartItem : ShoppingCartUIState? = nil
     var selectedOrder : OrderUIState? = nil
     var selectedOrderItem : OrderItemUIState? = nil
+    var isOrderEditable : Bool = false
     var isMenuOpen : Bool = false
     var isShoppingCartOpen : Bool = false
     var isOrderListOpen : Bool = false
@@ -196,37 +210,50 @@ final class MercuryShopViewModel {
         let koinHelper : KoinHelper = KoinHelper()
         mercuryShopInteractor = koinHelper.getMercuryShopInteractor()
     }
+    deinit {
+        taskObserveProductUIStates?.cancel()
+        taskObserveCartUIStates?.cancel()
+        taskObserveOrderUIStates?.cancel()
+    }
     func observeProductUIStates() {
-        taskObserveProductUIStates = Task { @MainActor in
-            for await curProductUIStates in mercuryShopInteractor.productUIStates {
+        taskObserveProductUIStates?.cancel()
+        taskObserveProductUIStates = Task { @MainActor [weak self] in
+            guard let flow = self?.mercuryShopInteractor.productUIStates else { return }
+            for await curProductUIStates in flow {
+                guard let self else { break }
                 let nsDictionary : NSDictionary = curProductUIStates as NSDictionary
-                await MainActor.run {
-                    productUIStates = nsDictionary.compactMap { key, value -> ProductUIStateTuple? in
-                        if let numberKey = key as? NSNumber, let state = value as? ProductUIState { (productId: numberKey.intValue, uiState: state) }
-                        else { nil } }.sorted { $0.uiState.elite && !$1.uiState.elite } // && $0.productId < $1.productId }
-                }
+                self.productUIStates = nsDictionary.compactMap { key, value -> ProductUIStateTuple? in
+                    if let numberKey = key as? NSNumber, let state = value as? ProductUIState { (productId: numberKey.intValue, uiState: state) }
+                    else { nil } }.sorted { $0.uiState.elite && !$1.uiState.elite } // && $0.productId < $1.productId }
+                self.updateSelectedProduct(self.selectedProduct)
             }
         }
     }
     func observeCartUIStates() {
-        taskObserveCartUIStates = Task { @MainActor in
-            for await curCartUIStates in mercuryShopInteractor.cartUIStates {
-                await MainActor.run {
-                    cartUIStates = curCartUIStates
-                    updateSelectedCartItem(self.selectedCartItem)
-                }
+        taskObserveCartUIStates?.cancel()
+        taskObserveCartUIStates = Task { @MainActor [weak self] in
+            guard let flow = self?.mercuryShopInteractor.cartUIStates else { return }
+            for await curCartUIStates in flow {
+                guard let self else { break }
+                self.cartUIStates = curCartUIStates
+                self.updateSelectedCartItem(self.selectedCartItem)
             }
         }
     }
     func observeOrderUIStates() {
-        taskObserveOrderUIStates = Task { @MainActor in
-            for await curOrderUIStates in mercuryShopInteractor.orderUIStates {
-                orderUIStates = curOrderUIStates.compactMap { $0 as? OrderUIState }
-                //orderUIStates = curOrderUIStates.compactMap { $0 as OrderUIState }
-                updateSelectedOrder(self.selectedOrder)
-                updateSelectedOrderItem(self.selectedOrderItem)
+        taskObserveOrderUIStates?.cancel()
+        taskObserveOrderUIStates = Task { @MainActor [weak self] in
+            guard let flow = self?.mercuryShopInteractor.orderUIStates else { return }
+            for await curOrderUIStates in flow {
+                guard let self else { break }
+                self.orderUIStates = curOrderUIStates.compactMap { $0 as? OrderUIState }
+                self.updateSelectedOrder(self.selectedOrder)
+                self.updateSelectedOrderItem(self.selectedOrderItem)
             }
         }
+    }
+    func updateSelectedProduct(_ selectedProduct: ProductUIStateTuple?) {
+        self.selectedProduct = selectedProduct.flatMap { current in self.productUIStates.first { $0.productId == current.productId } } ?? self.productUIStates.first
     }
     func updateSelectedCartItem(_ selectedCartItem: ShoppingCartUIState?) {
         self.selectedCartItem = selectedCartItem.flatMap { current in self.cartUIStates.first { $0.productId == current.productId } } ?? self.cartUIStates.first
@@ -237,6 +264,20 @@ final class MercuryShopViewModel {
     func updateSelectedOrderItem(_ selectedOrderItem: OrderItemUIState?) {
         self.selectedOrderItem = selectedOrderItem.flatMap { current in self.orderUIStates.lazy.flatMap { $0.items }
             .first { $0.orderId == current.orderId && $0.productId == current.productId } } ??  currentOrder.flatMap { current in current.items.first }
+    }
+    func bindSearchedProduct() -> Binding<String> {
+        return Binding(
+            get: {
+                self.searchedProduct?.uiState.title ?? ""
+            },
+            set: { newValue in
+                let newValueNormalized = newValue.lowercased().trimmed()
+                self.searchedProduct = self.productUIStates.first { $0.uiState.id == Int(newValue) ?? 0 ||
+                    $0.uiState.title.lowercased().trimmed() == newValueNormalized || $0.uiState.descr.lowercased().trimmed() == newValueNormalized }
+                    //?? self.productUIStates.first
+                self.updateSelectedProduct(self.searchedProduct)
+            }
+        )
     }
     func increaseEnteredQuantity(productUIState: ProductUIState) {
         mercuryShopInteractor.stepEnteredQuantity(productUIState: productUIState, decrease: false)
@@ -294,14 +335,13 @@ final class MercuryShopViewModel {
     func createOrder() {
         Task {
             currentOrder = try? await mercuryShopInteractor.createOrder()
+            isOrderEditable = currentOrder != nil
         }
     }
     func saveOrder(_ close : Bool = false) {
         Task {
-            _ = try? await mercuryShopInteractor.saveOrder(orderUIState : self.currentOrder)
-            if close {
-                currentOrder = nil
-            }
+            self.currentOrder = !close ? try? await mercuryShopInteractor.saveOrder(orderUIState : self.currentOrder) : nil
+            //self.isOrderEditable = self.currentOrder != nil && savedOrder == nil
         }
     }
     func cancelOrder() {
@@ -358,7 +398,6 @@ final class MercuryShopViewModel {
                 self.currentOrder?.status ?? .none
             },
             set: { newValue in
-                //let orderStatus : OrderStatus = OrderStatus.Companion().fromLabel(label: newValue)
                 self.currentOrder = self.currentOrder?.with(status: newValue)
             }
         )

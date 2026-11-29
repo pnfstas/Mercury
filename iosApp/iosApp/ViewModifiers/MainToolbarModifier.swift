@@ -12,7 +12,6 @@ struct MainToolbarModifier : ViewModifier {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.screenSize) private var screenSize
     func body(content: Content) -> some View {
-        //@Bindable var viewModel : MercuryShopViewModel = mercuryViewModel
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .toolbar(.hidden, for: .navigationBar)
@@ -27,7 +26,9 @@ struct MainToolbarModifier : ViewModifier {
                             }
                             .buttonStyle(.plain)
                         }
-                        Spacer()
+                       SearchField(viewModel: viewModel)
+                            .frame(maxWidth: .infinity, alignment: .center)
+                        Divider()
                         HStack(alignment: .center, spacing: 1) {
                             MainToolbarButton(appScreen: AppScreens.catalog, action: { viewModel.navigationPath.append(AppScreens.catalog) })
                             MainToolbarButton(appScreen: AppScreens.favorites, action: { viewModel.navigationPath.append(AppScreens.favorites) })
@@ -46,6 +47,7 @@ struct MainToolbarModifier : ViewModifier {
                             }
                         }
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
                     HStack {
                         Image("Mercury")

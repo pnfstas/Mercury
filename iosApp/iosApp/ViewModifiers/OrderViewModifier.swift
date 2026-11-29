@@ -31,33 +31,45 @@ struct OrderViewModifier: ViewModifier {
                                 .frame(maxWidth: .infinity, maxHeight: 2, alignment: .leading)
                             ScrollView {
                                 Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 10) {
-                                    GridRow {
-                                        Text("Дата создания:")
-                                        Text(viewModel.currentOrder?.creationDate.toFormattedString() ?? viewModel.defaultDateStr)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                    }
-                                    GridRow {
-                                        Text("ФИО заказчика:")
-                                        TextField("", text: viewModel.bindOrderClientName())
-                                            .textFieldStyle(.roundedBorder)
-                                    }
-                                    GridRow {
-                                        Text("Сумма:")
-                                        TextField("", value: viewModel.bindOrderAmount(), format: .number)
-                                            .textFieldStyle(.roundedBorder)
-                                            .keyboardType(.decimalPad)
-                                    }
-                                    GridRow {
-                                        Text("Статус:")
-                                        //TextField("", text: viewModel.bindOrderStatus())
-                                        //    .textFieldStyle(.roundedBorder)
-                                        Picker("", selection: viewModel.bindOrderStatus()) {
-                                            ForEach(OrderStatus.allCases, id: \.self) { status in
-                                                Text(status.label)
+                                    Group {
+                                        GridRow {
+                                            Text("Дата создания:")
+                                            Text(viewModel.currentOrder?.creationDate.toFormattedString() ?? viewModel.defaultDateStr)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                        }
+                                        GridRow {
+                                            Text("ФИО заказчика:")
+                                            if viewModel.isOrderEditable {
+                                                TextField("", text: viewModel.bindOrderClientName())
+                                                    .textFieldStyle(.roundedBorder)
+                                            }
+                                            else {
+                                                Text(viewModel.currentOrder?.clientName ?? "")
+                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 1))
                                             }
                                         }
-                                        .pickerStyle(.menu)
+                                        GridRow {
+                                            Text("Сумма:")
+                                            if viewModel.isOrderEditable {
+                                                TextField("", value: viewModel.bindOrderAmount(), format: .number)
+                                                    .textFieldStyle(.roundedBorder)
+                                                    .keyboardType(.decimalPad)
+                                            }
+                                            else {
+                                                Text(viewModel.currentOrder?.amount.formatted(.number.precision(.fractionLength(2))) ?? "0.00")
+                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 1))
+                                            }
+                                        }
+                                        GridRow {
+                                            Text("Статус:")
+                                            Text(viewModel.currentOrder?.status.label ?? "None")
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 1))
+                                        }
                                     }
+                                    .disabled(!viewModel.isOrderEditable)
                                     GridRow {
                                         HStack(alignment: .center) {
                                             DialogButton(action: { viewModel.isOrderItemsOpen = true }, label: "Позиции заказа", width: screenSize.width / 3)
@@ -72,6 +84,7 @@ struct OrderViewModifier: ViewModifier {
                                         }
                                         .gridCellColumns(2)
                                         .frame(maxWidth: .infinity)
+                                        .disabled(!viewModel.isOrderEditable)
                                     }
                                 }
                                 .frame(maxWidth: .infinity)
