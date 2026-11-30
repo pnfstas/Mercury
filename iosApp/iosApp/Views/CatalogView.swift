@@ -54,6 +54,7 @@ struct CatalogView: View {
                     .frame(maxWidth: .infinity)
                     .foregroundStyle(.black)
                     .background(.clear)
+                    .background(element.productId == viewModel.selectedProduct?.productId ? Color.cyan : Color.clear)
                     .font(.custom("Arial", size: 12).weight(.regular))
                     .highPriorityGesture(
                         TapGesture(count: 1)
@@ -63,7 +64,9 @@ struct CatalogView: View {
                     )
                 }
             }
+            .scrollTargetLayout()
         }
+        .scrollPosition(id: viewModel.bindSearchedProductId())
         .scrollIndicators(.automatic, axes: .vertical)
         .scrollIndicators(.automatic, axes: .horizontal)
     }

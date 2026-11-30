@@ -271,13 +271,45 @@ final class MercuryShopViewModel {
                 self.searchedProduct?.uiState.title ?? ""
             },
             set: { newValue in
-                let newValueNormalized = newValue.lowercased().trimmed()
-                self.searchedProduct = self.productUIStates.first { $0.uiState.id == Int(newValue) ?? 0 ||
-                    $0.uiState.title.lowercased().trimmed() == newValueNormalized || $0.uiState.descr.lowercased().trimmed() == newValueNormalized }
-                    //?? self.productUIStates.first
-                self.updateSelectedProduct(self.searchedProduct)
+                self.searchProduct(newValue)
             }
         )
+    }
+    func bindSearchedProductId() -> Binding<Int?> {
+        return Binding(
+            get: {
+                self.searchedProduct?.productId
+            },
+            set: { newValue in
+                if let productId = newValue {
+                    self.searchedProduct = self.productUIStates.first { $0.uiState.id == productId }
+                    self.updateSelectedProduct(self.searchedProduct)
+                }
+            }
+        )
+    }
+    func searchProduct(_ searchedString : String? = nil) {
+        let searchedProductId : Int = self.searchedProduct?.productId ?? 0
+        guard searchedString != nil || searchedProductId > 0 else { return }
+        if let searchedString {
+            if let searchedProductId = Int(searchedString), searchedProductId > 0 {
+                self.searchedProduct = self.productUIStates.first { $0.uiState.id == searchedProductId }
+            }
+            else {
+                let searchedStringNormalized = searchedString.lowercased().trimmed()
+                self.searchedProduct = self.productUIStates.first { $0.uiState.title.lowercased().trimmed().contains(searchedStringNormalized) || $0.uiState.descr.lowercased().trimmed().contains(searchedStringNormalized) }
+            }
+        }
+        else if searchedProductId > 0 {
+            self.searchedProduct = self.productUIStates.first { $0.uiState.id == searchedProductId }
+        }
+        self.updateSelectedProduct(self.searchedProduct)
+    }
+    func cancelSearchProduct() {
+        if self.searchedProduct != nil {
+            self.searchedProduct = nil
+            self.updateSelectedProduct(self.searchedProduct)
+        }
     }
     func increaseEnteredQuantity(productUIState: ProductUIState) {
         mercuryShopInteractor.stepEnteredQuantity(productUIState: productUIState, decrease: false)

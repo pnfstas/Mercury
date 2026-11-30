@@ -26,7 +26,7 @@ struct MainToolbarModifier : ViewModifier {
                             }
                             .buttonStyle(.plain)
                         }
-                       SearchField(viewModel: viewModel)
+                        SearchField(viewModel: viewModel)
                             .frame(maxWidth: .infinity, alignment: .center)
                         Divider()
                         HStack(alignment: .center, spacing: 1) {

@@ -35,7 +35,9 @@ struct OrderViewModifier: ViewModifier {
                                         GridRow {
                                             Text("Дата создания:")
                                             Text(viewModel.currentOrder?.creationDate.toFormattedString() ?? viewModel.defaultDateStr)
+                                                .frame(height: 35)
                                                 .frame(maxWidth: .infinity, alignment: .leading)
+                                                .border(.black, width: 1)
                                         }
                                         GridRow {
                                             Text("ФИО заказчика:")
@@ -45,8 +47,9 @@ struct OrderViewModifier: ViewModifier {
                                             }
                                             else {
                                                 Text(viewModel.currentOrder?.clientName ?? "")
+                                                    .frame(height: 35)
                                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 1))
+                                                    .border(.black, width: 1)
                                             }
                                         }
                                         GridRow {
@@ -58,15 +61,17 @@ struct OrderViewModifier: ViewModifier {
                                             }
                                             else {
                                                 Text(viewModel.currentOrder?.amount.formatted(.number.precision(.fractionLength(2))) ?? "0.00")
+                                                    .frame(height: 35)
                                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 1))
+                                                    .border(.black, width: 1)
                                             }
                                         }
                                         GridRow {
                                             Text("Статус:")
                                             Text(viewModel.currentOrder?.status.label ?? "None")
+                                                .frame(height: 35)
                                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                                .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 1))
+                                                .border(.black, width: 1)
                                         }
                                     }
                                     .disabled(!viewModel.isOrderEditable)

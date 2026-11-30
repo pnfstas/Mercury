@@ -89,6 +89,7 @@ struct OrderItemsViewModifier: ViewModifier {
                                 .frame(maxWidth: .infinity)
                                 .background(.menu)
                                 .controlGroupStyle(.navigation)
+                                .disabled(!viewModel.isOrderEditable)
                             }
                         }
                         .frame(maxWidth: screenSize.width * 0.8, maxHeight: screenSize.height * 0.8)
