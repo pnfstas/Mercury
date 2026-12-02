@@ -10,43 +10,63 @@ import SwiftUI
 struct ContentView: View {
     @State private var viewModel : MercuryShopViewModel = MercuryShopViewModel()
     var body: some View {
-        NavigationStack(path: $viewModel.navigationPath) {
-            MainView(viewModel: viewModel)
-                .navigationBarTitleDisplayMode(.automatic)
-                .mainToolbar(viewModel : viewModel)
-                .navigationDestination(for: AppScreens.self) { screen in
-                    Group {
-                        switch screen {
-                        case .main:
-                            MainView(viewModel: viewModel)
-                        case .catalog:
-                            CatalogView(viewModel: viewModel)
-                        case .favorites:
-                            FavoritesView()
-                        case .shoppingCart:
-                            EmptyView()
-                        case .orders:
-                            EmptyView()
-                        case .about:
-                            AboutView()
-                        case .contacts:
-                            ContactsView()
-                        case .questions:
-                            QuestionsView()
-                        }
-                    }
+        ZStack {
+            NavigationStack(path: $viewModel.navigationPath) {
+                MainView(viewModel: viewModel)
+                    .navigationBarTitleDisplayMode(.automatic)
                     .mainToolbar(viewModel : viewModel)
-                }
+                    .navigationDestination(for: AppScreens.self) { screen in
+                        Group {
+                            switch screen {
+                            case .main:
+                                MainView(viewModel: viewModel)
+                            case .catalog:
+                                CatalogView(viewModel: viewModel)
+                            case .favorites:
+                                FavoritesView()
+                            case .shoppingCart:
+                                EmptyView()
+                            case .orders:
+                                EmptyView()
+                            case .about:
+                                AboutView()
+                            case .contacts:
+                                ContactsView()
+                            case .questions:
+                                QuestionsView()
+                            }
+                        }
+                        .mainToolbar(viewModel : viewModel)
+                    }
+            }
+            OrderListView(viewModel: viewModel)
+                .zIndex(1)
+            ShoppingCartView(viewModel: viewModel)
+                .zIndex(2)
+            OrderView(viewModel: viewModel)
+                .zIndex(3)
+            OrderItemsView(viewModel: viewModel)
+                .zIndex(4)
         }
         .measureScreen()
-        .orderList(viewModel: viewModel)
-        .shoppingCart(viewModel: viewModel)
-        .order(viewModel: viewModel)
-        .orderItems(viewModel: viewModel)
         .onAppear {
             viewModel.observeProductUIStates()
             viewModel.observeCartUIStates()
             viewModel.observeOrderUIStates()
         }
      }
+}
+extension View {
+    func screenWidthPortion(_ persent : CGFloat) -> CGFloat {
+        let scene : UIWindowScene? = UIApplication.shared.connectedScenes.first as? UIWindowScene
+        guard let windowScene = scene else { return 0 }
+        guard let window = windowScene.windows.first else { return 0 }
+        return window.frame.width * persent
+    }
+    func screenHeightPortion(_ persent : CGFloat) -> CGFloat {
+        let scene : UIWindowScene? = UIApplication.shared.connectedScenes.first as? UIWindowScene
+        guard let windowScene = scene else { return 0 }
+        guard let window = windowScene.windows.first else { return 0 }
+        return window.frame.height * persent
+    }
 }

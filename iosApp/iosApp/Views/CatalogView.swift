@@ -14,9 +14,10 @@ struct CatalogView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 7) {
-                ForEach(viewModel.productUIStates, id: \.productId) { element in
+                ForEach(viewModel.productUIStates, id: \.id) { element in
                     HStack(alignment: .center, spacing: 2) {
-                        AsyncImage(url: URL(string: element.uiState.image)) { image in
+                        let imageUrl : String = element.uiState.image
+                        AsyncImage(url: URL(string: imageUrl)) { image in
                             image
                                 .resizable()
                                 .scaledToFit()
@@ -54,20 +55,17 @@ struct CatalogView: View {
                     .frame(maxWidth: .infinity)
                     .foregroundStyle(.black)
                     .background(.clear)
-                    .background(element.productId == viewModel.selectedProduct?.productId ? Color.cyan : Color.clear)
+                    .background(element.id == viewModel.selectedProduct?.id ? Color.cyan : Color.clear)
                     .font(.custom("Arial", size: 12).weight(.regular))
-                    .highPriorityGesture(
-                        TapGesture(count: 1)
-                            .onEnded {
-                                viewModel.updateSelectedProduct(element)
-                            }
-                    )
+                    .onTapGesture(count: 1) {
+                        viewModel.updateSelectedProduct(element)
+                    }
                 }
             }
             .scrollTargetLayout()
         }
         .scrollPosition(id: viewModel.bindSearchedProductId())
         .scrollIndicators(.automatic, axes: .vertical)
-        .scrollIndicators(.automatic, axes: .horizontal)
+        //.scrollIndicators(.automatic, axes: .horizontal)
     }
 }

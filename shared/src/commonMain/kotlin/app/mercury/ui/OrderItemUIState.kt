@@ -1,3 +1,9 @@
+//
+//  OrderItemUIState.kt
+//  iosApp
+//
+//  Created by Panferov Stanislav on 22.11.2026.
+//
 package app.mercury.ui
 
 import app.mercury.data.local.entities.OrderItemEntity

@@ -148,7 +148,12 @@ extension OrderItemUIState {
         }
 }
 
-typealias ProductUIStateTuple = (productId : Int, uiState : ProductUIState)
+//typealias ProductUIStateTuple = (productId : Int, uiState : ProductUIState)
+
+struct ProductUIStateItem : Identifiable, Equatable {
+    let id : Int
+    let uiState : ProductUIState
+}
 
 @Observable
 final class MercuryShopViewModel {
@@ -158,7 +163,7 @@ final class MercuryShopViewModel {
         return dateFormatter
     }().string(from: Date())
     private var mercuryShopInteractor : MercuryShopInteractor
-    var productUIStates : [ProductUIStateTuple] = []
+    var productUIStates : [ProductUIStateItem] = []
     var cartUIStates : [ShoppingCartUIState] = []
     var orderUIStates : [OrderUIState] = []
     var taskObserveProductUIStates : Task<Void, Never>? = nil
@@ -172,8 +177,8 @@ final class MercuryShopViewModel {
             self.isOrderEditable = currentOrder.id == 0
         }
     }
-    var selectedProduct : ProductUIStateTuple? = nil
-    var searchedProduct : ProductUIStateTuple? = nil
+    var selectedProduct : ProductUIStateItem? = nil
+    var searchedProduct : ProductUIStateItem? = nil
     var selectedCartItem : ShoppingCartUIState? = nil
     var selectedOrder : OrderUIState? = nil
     var selectedOrderItem : OrderItemUIState? = nil
@@ -222,9 +227,9 @@ final class MercuryShopViewModel {
             for await curProductUIStates in flow {
                 guard let self else { break }
                 let nsDictionary : NSDictionary = curProductUIStates as NSDictionary
-                self.productUIStates = nsDictionary.compactMap { key, value -> ProductUIStateTuple? in
-                    if let numberKey = key as? NSNumber, let state = value as? ProductUIState { (productId: numberKey.intValue, uiState: state) }
-                    else { nil } }.sorted { $0.uiState.elite && !$1.uiState.elite } // && $0.productId < $1.productId }
+                self.productUIStates = nsDictionary.compactMap { key, value -> ProductUIStateItem? in
+                    if let numberKey = key as? NSNumber, let state = value as? ProductUIState { ProductUIStateItem(id: numberKey.intValue, uiState: state) }
+                    else { nil } }.sorted { $0.uiState.elite && !$1.uiState.elite } // && $0.id < $1.id }
                 self.updateSelectedProduct(self.selectedProduct)
             }
         }
@@ -252,8 +257,8 @@ final class MercuryShopViewModel {
             }
         }
     }
-    func updateSelectedProduct(_ selectedProduct: ProductUIStateTuple?) {
-        self.selectedProduct = selectedProduct.flatMap { current in self.productUIStates.first { $0.productId == current.productId } } ?? self.productUIStates.first
+    func updateSelectedProduct(_ selectedProduct: ProductUIStateItem?) {
+        self.selectedProduct = selectedProduct.flatMap { current in self.productUIStates.first { $0.id == current.id } } ?? self.productUIStates.first
     }
     func updateSelectedCartItem(_ selectedCartItem: ShoppingCartUIState?) {
         self.selectedCartItem = selectedCartItem.flatMap { current in self.cartUIStates.first { $0.productId == current.productId } } ?? self.cartUIStates.first
@@ -278,7 +283,7 @@ final class MercuryShopViewModel {
     func bindSearchedProductId() -> Binding<Int?> {
         return Binding(
             get: {
-                self.searchedProduct?.productId
+                self.searchedProduct?.id
             },
             set: { newValue in
                 if let productId = newValue {
@@ -289,7 +294,7 @@ final class MercuryShopViewModel {
         )
     }
     func searchProduct(_ searchedString : String? = nil) {
-        let searchedProductId : Int = self.searchedProduct?.productId ?? 0
+        let searchedProductId : Int = self.searchedProduct?.id ?? 0
         guard searchedString != nil || searchedProductId > 0 else { return }
         if let searchedString {
             if let searchedProductId = Int(searchedString), searchedProductId > 0 {

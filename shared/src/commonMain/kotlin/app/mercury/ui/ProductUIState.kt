@@ -1,3 +1,9 @@
+//
+//  ProductUIState.kt
+//  iosApp
+//
+//  Created by Panferov Stanislav on 22.11.2026.
+//
 package app.mercury.ui
 
 import androidx.room.Ignore
@@ -5,7 +11,6 @@ import app.mercury.data.local.entities.ProductEntity
 import app.mercury.data.local.entities.ShoppingCartEntity
 
 data class ProductUIState (
-    //val product : ProductEntity,
 	val id : Int = 0,
 	val sku : String = "",
 	val title : String = "",
