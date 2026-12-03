@@ -4,7 +4,7 @@
 //
 //  Created by Panferov Stanislav on 03.08.2026.
 //
-package app.mercury.data.local.database
+package app.mercury.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
@@ -12,7 +12,6 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import app.mercury.data.local.entities.ProductEntity
-import app.mercury.data.local.entities.ShoppingCartEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao

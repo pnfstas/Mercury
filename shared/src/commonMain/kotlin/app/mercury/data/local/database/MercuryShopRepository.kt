@@ -6,6 +6,11 @@
 //
 package app.mercury.data.local.database
 
+import app.mercury.data.local.dao.FavoritesDao
+import app.mercury.data.local.dao.OrderItemsDao
+import app.mercury.data.local.dao.OrdersDao
+import app.mercury.data.local.dao.ProductsDao
+import app.mercury.data.local.dao.ShoppingCartDao
 import app.mercury.data.local.entities.ProductEntity
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -13,9 +18,6 @@ import io.ktor.client.request.get
 import io.ktor.client.statement.HttpResponse
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -76,6 +78,7 @@ class MercuryShopRepository(
 	val shoppingCartDao: ShoppingCartDao,
 	val ordersDao: OrdersDao,
 	val orderItemsDao: OrderItemsDao,
+	val favoritesDao : FavoritesDao,
 	val httpClient : HttpClient
 ) {
 	suspend fun updateProducts() {

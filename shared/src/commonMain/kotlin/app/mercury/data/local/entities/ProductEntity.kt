@@ -42,7 +42,7 @@ data class ProductEntity(
 			}
 			return price_descr
 		}
-	fun toProductUIState(enteredQuantity : Float? = null, quantityInStock : Float = 0f) : ProductUIState {
+	fun toProductUIState(enteredQuantity : Float? = null, quantityInStock : Float = 0f, isFavorite : Boolean = false) : ProductUIState {
 		return ProductUIState(
 			id = id,
 			sku = sku,
@@ -58,7 +58,8 @@ data class ProductEntity(
 			image = image,
 			url = url,
 			quantityInStock = if(quantityInStock > 0) quantityInStock else quantity,
-			enteredQuantity = enteredQuantity?.takeIf { it > 0f } ?: 0f
+			enteredQuantity = enteredQuantity?.takeIf { it > 0f } ?: 0f,
+			isFavorite = isFavorite
 		)
 	}
 }

@@ -6,7 +6,6 @@
 //
 package app.mercury.data.local.entities
 
-import androidx.room.Embedded
 import app.mercury.ui.OrderUIState
 import app.mercury.ui.OrderItemUIState
 import androidx.room.Entity

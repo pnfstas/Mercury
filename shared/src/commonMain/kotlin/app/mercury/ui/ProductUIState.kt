@@ -6,9 +6,13 @@
 //
 package app.mercury.ui
 
-import androidx.room.Ignore
-import app.mercury.data.local.entities.ProductEntity
+import app.mercury.data.local.entities.FavoritesEntity
 import app.mercury.data.local.entities.ShoppingCartEntity
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
 data class ProductUIState (
 	val id : Int = 0,
@@ -26,6 +30,7 @@ data class ProductUIState (
 	val url : String = "",
     val quantityInStock : Float = 0f,
     val enteredQuantity : Float = 0f,
+	val isFavorite : Boolean = false
 ) {
     val inStock : Boolean
         get() = quantityInStock > 0
@@ -49,6 +54,14 @@ data class ProductUIState (
 			productId = id,
 			quantity = currentQuantity + enteredQuantity,
 			amount = (currentQuantity + enteredQuantity) * price
+		)
+	}
+	@OptIn(ExperimentalTime::class)
+	fun toFavoritesEntity(comment : String? = null, dateAdded : LocalDateTime? = null) : FavoritesEntity {
+		return FavoritesEntity (
+			productId = id,
+			dateAdded = dateAdded ?: Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
+			comment = comment
 		)
 	}
 }

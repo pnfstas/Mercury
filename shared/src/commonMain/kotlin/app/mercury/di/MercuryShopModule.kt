@@ -43,12 +43,16 @@ val mercuryShopModule = module {
 		get<MercuryShopDatabase>().orderItemsDao()
 	}
 	single {
+		get<MercuryShopDatabase>().favoritesDao()
+	}
+	single {
 		MercuryShopRepository(
 			coroutineScope = get(),
 			productsDao = get(),
 			shoppingCartDao = get(),
 			ordersDao = get(),
 			orderItemsDao = get(),
+			favoritesDao = get(),
 			httpClient = get()
 		)
 	}
