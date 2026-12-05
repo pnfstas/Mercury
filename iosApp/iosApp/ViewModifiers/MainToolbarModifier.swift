@@ -31,7 +31,7 @@ struct MainToolbarModifier : ViewModifier {
                         Divider()
                         HStack(alignment: .center, spacing: 1) {
                             MainToolbarButton(appScreen: AppScreens.catalog, action: { viewModel.navigationPath.append(AppScreens.catalog) })
-                            MainToolbarButton(appScreen: AppScreens.favorites, action: { viewModel.navigationPath.append(AppScreens.favorites) })
+                            MainToolbarButton(appScreen: AppScreens.favorites, action: { viewModel.isFavoritesOpen.toggle() })
                             MainToolbarButton(appScreen: AppScreens.shoppingCart, action: { viewModel.isShoppingCartOpen.toggle() })
                             MainToolbarButton(appScreen: AppScreens.orders, action: { viewModel.isOrderListOpen.toggle() })
                             Group {

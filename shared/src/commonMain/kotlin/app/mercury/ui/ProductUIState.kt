@@ -6,7 +6,7 @@
 //
 package app.mercury.ui
 
-import app.mercury.data.local.entities.FavoritesEntity
+import app.mercury.data.local.entities.FavoriteEntity
 import app.mercury.data.local.entities.ShoppingCartEntity
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -57,8 +57,8 @@ data class ProductUIState (
 		)
 	}
 	@OptIn(ExperimentalTime::class)
-	fun toFavoritesEntity(comment : String? = null, dateAdded : LocalDateTime? = null) : FavoritesEntity {
-		return FavoritesEntity (
+	fun toFavoriteEntity(comment : String = "", dateAdded : LocalDateTime? = null) : FavoriteEntity {
+		return FavoriteEntity (
 			productId = id,
 			dateAdded = dateAdded ?: Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
 			comment = comment

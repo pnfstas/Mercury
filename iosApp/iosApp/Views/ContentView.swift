@@ -23,7 +23,7 @@ struct ContentView: View {
                             case .catalog:
                                 CatalogView(viewModel: viewModel)
                             case .favorites:
-                                FavoritesView()
+                                EmptyView()
                             case .shoppingCart:
                                 EmptyView()
                             case .orders:
@@ -39,20 +39,23 @@ struct ContentView: View {
                         .mainToolbar(viewModel : viewModel)
                     }
             }
-            OrderListView(viewModel: viewModel)
+            FavoritesView(viewModel: viewModel)
                 .zIndex(1)
-            ShoppingCartView(viewModel: viewModel)
+            OrderListView(viewModel: viewModel)
                 .zIndex(2)
-            OrderView(viewModel: viewModel)
+            ShoppingCartView(viewModel: viewModel)
                 .zIndex(3)
-            OrderItemsView(viewModel: viewModel)
+            OrderView(viewModel: viewModel)
                 .zIndex(4)
+            OrderItemsView(viewModel: viewModel)
+                .zIndex(5)
         }
         .measureScreen()
         .onAppear {
             viewModel.observeProductUIStates()
             viewModel.observeCartUIStates()
             viewModel.observeOrderUIStates()
+            viewModel.observeFavoriteUIStates()
         }
      }
 }

@@ -13,6 +13,7 @@ enum EdgeSet {
 import SwiftUI
 
 struct TextControlStyleViewModifier: ViewModifier {
+    var width : CGFloat = 0
     var height : CGFloat = 35
     var stretchHorizontally : Bool = false
     var padding : [EdgeSet : CGFloat] = [.horizontal : 8, .vertical : 4]
@@ -23,6 +24,10 @@ struct TextControlStyleViewModifier: ViewModifier {
             if stretchHorizontally {
                 content
                     .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            else if width > 0 {
+                content
+                    .frame(width: width)
             }
             else {
                 content

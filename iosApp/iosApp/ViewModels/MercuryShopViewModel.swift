@@ -166,9 +166,11 @@ final class MercuryShopViewModel {
     var productUIStates : [ProductUIStateItem] = []
     var cartUIStates : [ShoppingCartUIState] = []
     var orderUIStates : [OrderUIState] = []
+    var favoriteUIStates : [FavoriteUIState] = []
     var taskObserveProductUIStates : Task<Void, Never>? = nil
     var taskObserveCartUIStates : Task<Void, Never>? = nil
     var taskObserveOrderUIStates : Task<Void, Never>? = nil
+    var taskObserveFavoriteUIStates : Task<Void, Never>? = nil
     var navigationPath : [AppScreens] = []
     var currentScreen : AppScreens = AppScreens.main
     var currentOrder : OrderUIState? = nil {
@@ -182,14 +184,16 @@ final class MercuryShopViewModel {
     var selectedCartItem : ShoppingCartUIState? = nil
     var selectedOrder : OrderUIState? = nil
     var selectedOrderItem : OrderItemUIState? = nil
+    var selectedFavoriteProduct : FavoriteUIState? = nil
     var isOrderEditable : Bool = false
     var isMenuOpen : Bool = false
     var isShoppingCartOpen : Bool = false
     var isOrderListOpen : Bool = false
-    var isOrderItemsOpen : Bool = false
     var isOrderOpen : Bool {
         get { return currentOrder != nil }
     }
+    var isOrderItemsOpen : Bool = false
+    var isFavoritesOpen : Bool = false
     var deleteShoppingCartItemOpacity : CGFloat {
         get { return selectedCartItem != nil ? 1 : 0.5 }
     }
@@ -211,6 +215,12 @@ final class MercuryShopViewModel {
     var deleteAllItemsOfCurrentOrderOpacity : CGFloat {
         get { return if let currentOrder, currentOrder.items.count > 0 { 1 } else { 0.5 } }
     }
+    var removeProductFromFavoritesOpacity : CGFloat {
+        get { return selectedFavoriteProduct != nil ? 1 : 0.5 }
+    }
+    var removeAllFromFavoritesOpacity : CGFloat {
+        get { return favoriteUIStates.count > 0 ? 1 : 0.5 }
+    }
     init() {
         let koinHelper : KoinHelper = KoinHelper()
         mercuryShopInteractor = koinHelper.getMercuryShopInteractor()
@@ -219,6 +229,7 @@ final class MercuryShopViewModel {
         taskObserveProductUIStates?.cancel()
         taskObserveCartUIStates?.cancel()
         taskObserveOrderUIStates?.cancel()
+        taskObserveFavoriteUIStates?.cancel()
     }
     func observeProductUIStates() {
         taskObserveProductUIStates?.cancel()
@@ -257,6 +268,17 @@ final class MercuryShopViewModel {
             }
         }
     }
+    func observeFavoriteUIStates() {
+        taskObserveFavoriteUIStates?.cancel()
+        taskObserveFavoriteUIStates = Task { @MainActor [weak self] in
+            guard let flow = self?.mercuryShopInteractor.favoriteUIStates else { return }
+            for await curFavoriteUIStates in flow {
+                guard let self else { break }
+                self.favoriteUIStates = curFavoriteUIStates
+                self.updateSelectedFavoriteProduct(self.selectedFavoriteProduct)
+            }
+        }
+    }
     func updateSelectedProduct(_ selectedProduct: ProductUIStateItem?) {
         self.selectedProduct = selectedProduct.flatMap { current in self.productUIStates.first { $0.id == current.id } } ?? self.productUIStates.first
     }
@@ -269,6 +291,9 @@ final class MercuryShopViewModel {
     func updateSelectedOrderItem(_ selectedOrderItem: OrderItemUIState?) {
         self.selectedOrderItem = selectedOrderItem.flatMap { current in self.orderUIStates.lazy.flatMap { $0.items }
             .first { $0.orderId == current.orderId && $0.productId == current.productId } } ??  currentOrder.flatMap { current in current.items.first }
+    }
+    func updateSelectedFavoriteProduct(_ selectedFavoriteProduct: FavoriteUIState?) {
+        self.selectedFavoriteProduct = selectedFavoriteProduct.flatMap { current in self.favoriteUIStates.first { $0.productId == current.productId } } ?? self.favoriteUIStates.first
     }
     func bindSearchedProduct() -> Binding<String> {
         return Binding(
@@ -485,5 +510,39 @@ final class MercuryShopViewModel {
             }
         }
     }
-
+    func addProductToFavorites(productUIState: ProductUIState, comment : String = "") {
+        Task {
+            _ = try? await mercuryShopInteractor.addProductToFavorites(productUIState: productUIState, comment : comment)
+        }
+    }
+    func removeProductFromFavorites() {
+        Task {
+            if let selectedFavoriteProduct {
+                _ = try? await mercuryShopInteractor.removeProductFromFavorites(productId: selectedFavoriteProduct.productId)
+            }
+        }
+    }
+    func changeProductFavoriteState(_ productUIState: ProductUIState) {
+        Task {
+            _ = try? await mercuryShopInteractor.changeProductFavoriteState(productUIState: productUIState)
+        }
+    }
+    func removeAllFromFavorites() {
+        Task {
+            _ = try? await mercuryShopInteractor.removeAllFromFavorites()
+        }
+        
+    }
+    func bindFavoriteComment(_ favoriteUIState : FavoriteUIState) -> Binding<String> {
+        return Binding(
+            get: {
+                favoriteUIState.comment
+            },
+            set: { [weak self] newValue in
+                Task { [weak self] in
+                    _ = try? await self?.mercuryShopInteractor.updateFavoriteComment(productId : favoriteUIState.productId, comment : newValue)
+                }
+            }
+        )
+    }
 }

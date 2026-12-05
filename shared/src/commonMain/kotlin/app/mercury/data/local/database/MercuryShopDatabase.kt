@@ -16,14 +16,14 @@ import app.mercury.data.local.dao.OrderItemsDao
 import app.mercury.data.local.dao.OrdersDao
 import app.mercury.data.local.dao.ProductsDao
 import app.mercury.data.local.dao.ShoppingCartDao
-import app.mercury.data.local.entities.FavoritesEntity
+import app.mercury.data.local.entities.FavoriteEntity
 import app.mercury.data.local.entities.ProductEntity
 import app.mercury.data.local.entities.ShoppingCartEntity
 import app.mercury.data.local.entities.OrderEntity
 import app.mercury.data.local.entities.OrderItemEntity
 
-@Database(entities = [ProductEntity::class, ShoppingCartEntity::class, OrderEntity::class, OrderItemEntity::class, FavoritesEntity::class],
-	version = 12, exportSchema = false)
+@Database(entities = [ProductEntity::class, ShoppingCartEntity::class, OrderEntity::class, OrderItemEntity::class, FavoriteEntity::class],
+	version = 13, exportSchema = false)
 @ConstructedBy(MercuryShopDatabaseConstructor::class)
 @TypeConverters(MercuryShopTypeConverters::class)
 abstract class MercuryShopDatabase : RoomDatabase() {

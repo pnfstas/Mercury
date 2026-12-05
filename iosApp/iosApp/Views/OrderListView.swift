@@ -44,7 +44,7 @@ struct OrderListView: View {
                                 .foregroundStyle(.black)
                                 .background(orderUIState.id == viewModel.selectedOrder?.id ? Color.cyan : Color.clear)
                                 .font(.custom("Arial", size: 12).weight(.regular))
-                                .highPriorityGesture(
+                                .gesture(
                                     TapGesture(count: 2)
                                         .onEnded {
                                             viewModel.currentOrder = orderUIState
@@ -78,7 +78,7 @@ struct OrderListView: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 10)
                 .background(RoundedRectangle(cornerRadius: 8).fill(.white))
-                .onTapGesture { }
+                //.onTapGesture { }
             }
         }
     }

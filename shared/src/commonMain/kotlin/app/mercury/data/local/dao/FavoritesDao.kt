@@ -1,3 +1,9 @@
+//
+//  FavoritesDao.kt
+//  iosApp
+//
+//  Created by Panferov Stanislav on 03.12.2026.
+//
 package app.mercury.data.local.dao
 
 import androidx.room.Dao
@@ -7,41 +13,44 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
-import app.mercury.data.local.entities.FavoritesEntity
-import app.mercury.data.local.entities.FavoritesWithDetails
+import app.mercury.data.local.entities.FavoriteEntity
+import app.mercury.data.local.entities.FavoriteWithDetails
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface FavoritesDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertAll(favoritesEntity : List<FavoritesEntity>): List<Long>
+    suspend fun insertAll(favoriteEntity : List<FavoriteEntity>): List<Long>
 
     @Upsert
-    suspend fun upsertFavoriteItem(favoritesEntity: FavoritesEntity) : Long
+    suspend fun upsertFavoriteItem(favoriteEntity: FavoriteEntity) : Long
 
     @Upsert
-    suspend fun upsertAll(favoritesEntities: List<FavoritesEntity>) : List<Long>
+    suspend fun upsertAll(favoritesEntities: List<FavoriteEntity>) : List<Long>
 
-    @Delete
-    suspend fun delete(favoritesEntity: FavoritesEntity)
+	@Query("UPDATE favorites SET comment = :comment WHERE productId = :productId")
+	suspend fun updateComment(productId : Int, comment : String) : Int
+	
+	@Delete
+    suspend fun delete(favoriteEntity: FavoriteEntity)
 
     @Query("DELETE FROM favorites WHERE productId = :productId")
     suspend fun deleteById(productId : Int) : Int
 
-    @Delete
-    suspend fun deleteAll(favoritesEntities : List<FavoritesEntity>) : Int
+	@Query("DELETE FROM favorites")
+	suspend fun deleteAll() : Int
 
     @Query("SELECT * FROM favorites")
-    fun getAll() : Flow<List<FavoritesEntity>>
+    fun getAll() : Flow<List<FavoriteEntity>>
 
     @Transaction
     @Query("SELECT * FROM favorites")
-    fun getAllWithDetails() : Flow<List<FavoritesWithDetails>>
+    fun getAllWithDetails() : Flow<List<FavoriteWithDetails>>
 
     @Query("SELECT * FROM favorites WHERE productId = :productId LIMIT 1")
-    fun getOne(productId : Int) : Flow<FavoritesEntity>
+    fun getOne(productId : Int) : Flow<FavoriteEntity>
 
     @Transaction
     @Query("SELECT * FROM favorites WHERE productId = :productId LIMIT 1")
-    fun getOneWithDetails(productId : Int) : Flow<FavoritesWithDetails>
+    fun getOneWithDetails(productId : Int) : Flow<FavoriteWithDetails>
 }

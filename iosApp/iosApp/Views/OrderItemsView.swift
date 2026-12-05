@@ -63,12 +63,9 @@ struct OrderItemsView: View {
                                     .foregroundStyle(.black)
                                     .background(orderItemUIState.id == viewModel.selectedOrderItem?.id ? Color.cyan : Color.clear)
                                     .font(.custom("Arial", size: 12).weight(.regular))
-                                    .highPriorityGesture(
-                                        TapGesture(count: 1)
-                                            .onEnded {
-                                                viewModel.updateSelectedOrderItem(orderItemUIState)
-                                            }
-                                    )
+                                    .onTapGesture(count: 1) {
+                                        viewModel.updateSelectedOrderItem(orderItemUIState)
+                                    }
                                 }
                             }
                         }
@@ -94,7 +91,7 @@ struct OrderItemsView: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 10)
                 .background(RoundedRectangle(cornerRadius: 8).fill(.white))
-                .onTapGesture { }
+                //.onTapGesture { }
             }
         }
     }

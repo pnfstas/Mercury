@@ -16,16 +16,28 @@ struct CatalogView: View {
             LazyVStack(alignment: .leading, spacing: 7) {
                 ForEach(viewModel.productUIStates, id: \.id) { element in
                     HStack(alignment: .center, spacing: 2) {
-                        let imageUrl : String = element.uiState.image
-                        AsyncImage(url: URL(string: imageUrl)) { image in
+                        let favoriteImageName : String = element.uiState.isFavorite ? "FavoriteSelected" : "FavoriteUnselected"
+                        let productImageUrl : String = element.uiState.image
+                        AsyncImage(url: URL(string: productImageUrl)) { image in
                             image
                                 .resizable()
                                 .scaledToFit()
                         } placeholder: {
                             ProgressView()
                         }
-                            .frame(width: screenSize.width / 8, height: screenSize.width / 8)
-                         VStack(alignment: .center, spacing: 10) {
+                        .frame(width: screenSize.width / 8, height: screenSize.width / 8)
+                        .overlay(alignment: .topTrailing) {
+                            Button {
+                                viewModel.changeProductFavoriteState(element.uiState)
+                            } label: {
+                                Image(favoriteImageName)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: screenSize.width / 20, height: screenSize.width / 20)
+                                    .padding(3)
+                            }
+                        }
+                        VStack(alignment: .center, spacing: 10) {
                              Text(element.uiState.title)
                              Text(element.uiState.descr)
                         }

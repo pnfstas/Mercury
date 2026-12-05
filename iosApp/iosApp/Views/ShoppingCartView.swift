@@ -12,7 +12,7 @@ struct ShoppingCartView: View {
     var viewModel : MercuryShopViewModel
     @Environment(\.screenSize) private var screenSize
     var body: some View {
-        let buttonOpacity : CGFloat = viewModel.cartUIStates.isEmpty ? 0.5 : 1
+        let createOrderButtonOpacity : CGFloat = viewModel.cartUIStates.isEmpty ? 0.5 : 1
         if viewModel.isShoppingCartOpen {
             ZStack {
                 Color.black.opacity(0.4)
@@ -63,19 +63,15 @@ struct ShoppingCartView: View {
                                     .foregroundStyle(.black)
                                     .background(cartUIState.productId == viewModel.selectedCartItem?.productId ? Color.cyan : Color.clear)
                                     .font(.custom("Arial", size: 12).weight(.regular))
-                                    .highPriorityGesture(
-                                        TapGesture(count: 1)
-                                            .onEnded {
-                                                viewModel.updateSelectedCartItem(cartUIState)
-                                            }
-                                    )
+                                    .onTapGesture(count: 1) {
+                                        viewModel.updateSelectedCartItem(cartUIState)
+                                    }
                                 }
                             }
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .scrollIndicators(.visible, axes: .vertical)
-                    .scrollIndicators(.automatic, axes: .horizontal)
                     .background(.clear)
                     .safeAreaInset(edge: .top) {
                         ControlGroup {
@@ -88,7 +84,7 @@ struct ShoppingCartView: View {
                     }
                     HStack(alignment: .center, spacing: 20) {
                         DialogButton(action: { viewModel.createOrder() }, label: "Сформировать заказ", width: screenSize.width / 3,
-                            opacity: buttonOpacity)
+                            opacity: createOrderButtonOpacity)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -96,7 +92,6 @@ struct ShoppingCartView: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 10)
                 .background(RoundedRectangle(cornerRadius: 8).fill(.white))
-                .onTapGesture { }
             }
         }
     }

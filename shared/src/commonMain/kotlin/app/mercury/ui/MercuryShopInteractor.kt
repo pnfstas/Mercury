@@ -10,7 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.mercury.data.local.database.MercuryShopRepository
 import app.mercury.data.local.entities.ContactType
-import app.mercury.data.local.entities.FavoritesEntity
+import app.mercury.data.local.entities.FavoriteEntity
 import app.mercury.data.local.entities.OrderEntity
 import app.mercury.data.local.entities.OrderItemEntity
 import app.mercury.data.local.entities.OrderStatus
@@ -79,6 +79,14 @@ class MercuryShopInteractor(private val mercuryShopRepository: MercuryShopReposi
         mercuryShopRepository.coroutineScope,
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = emptyList())
+	val favoriteUIStates = mercuryShopRepository.favoritesDao.getAll().map { list ->
+		list.map { it.toFavoriteUIState() }
+	}
+	.onEach { println("favoriteUIStates.size: ${it.size}") }
+	.stateIn(
+		mercuryShopRepository.coroutineScope,
+		started = SharingStarted.WhileSubscribed(5000),
+		initialValue = emptyList())
 	fun updateEnteredQuantity(productId : Int, quantity : Float) {
 		val productUIState : ProductUIState? = productUIStates.value[productId]
 		val newQuantity : Float = productUIState?.let { min(quantity, productUIState.quantityInStock) } ?: 0f
@@ -224,13 +232,31 @@ class MercuryShopInteractor(private val mercuryShopRepository: MercuryShopReposi
 			mercuryShopRepository.orderItemsDao.deleteAllOfOrder(orderId = orderUIState.id)
 		} ?: 0
 	}
-	suspend fun addProductToFavorites(productUIState: ProductUIState, comment : String? = null) : Int {
-		val favoritesEntity : FavoritesEntity = productUIState.toFavoritesEntity(comment = comment)
-		val id : Long = mercuryShopRepository.favoritesDao.upsertFavoriteItem(favoritesEntity = favoritesEntity)
+	suspend fun addProductToFavorites(productUIState: ProductUIState, comment : String = "") : Int {
+		val favoriteEntity : FavoriteEntity = productUIState.toFavoriteEntity(comment = comment)
+		val id : Long = mercuryShopRepository.favoritesDao.upsertFavoriteItem(favoriteEntity = favoriteEntity)
 		return id.toInt()
 	}
-	suspend fun removeProductFromFavorites(productUIState: ProductUIState) : Int {
-		val count : Int = mercuryShopRepository.favoritesDao.deleteById(productId = productUIState.id)
+	suspend fun removeProductFromFavorites(productId: Int) : Int {
+		val count : Int = mercuryShopRepository.favoritesDao.deleteById(productId = productId)
+		return count
+	}
+	suspend fun changeProductFavoriteState(productUIState: ProductUIState) : Int {
+		return if(productUIState.isFavorite) {
+			mercuryShopRepository.favoritesDao.deleteById(productId = productUIState.id)
+		}
+		else {
+			val favoriteEntity : FavoriteEntity = productUIState.toFavoriteEntity()
+			val id : Long = mercuryShopRepository.favoritesDao.upsertFavoriteItem(favoriteEntity = favoriteEntity)
+			id.toInt()
+		}
+	}
+	suspend fun removeAllFromFavorites() : Int {
+		val count : Int = mercuryShopRepository.favoritesDao.deleteAll()
+		return count
+	}
+	suspend fun updateFavoriteComment(productId : Int, comment : String) : Int {
+		val count : Int = mercuryShopRepository.favoritesDao.updateComment(productId = productId, comment = comment)
 		return count
 	}
 }

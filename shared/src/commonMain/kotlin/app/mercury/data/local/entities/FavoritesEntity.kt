@@ -1,3 +1,9 @@
+//
+//  FavoriteEntity.kt
+//  iosApp
+//
+//  Created by Panferov Stanislav on 03.12.2026.
+//
 package app.mercury.data.local.entities
 
 import androidx.room.Embedded
@@ -12,6 +18,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.Serializable
 import kotlin.time.Instant
+import app.mercury.ui.FavoriteUIState
 
 @Serializable
 @Entity(
@@ -27,15 +34,23 @@ import kotlin.time.Instant
     ],
     indices = [Index(value = ["productId"]), Index(value = ["dateAdded"])]
 )
-data class FavoritesEntity (
+data class FavoriteEntity (
     @PrimaryKey
     val productId : Int = 0,
     val dateAdded : LocalDateTime = Instant.fromEpochMilliseconds(0).toLocalDateTime(TimeZone.currentSystemDefault()),
-    val comment : String? = null
-)
-data class FavoritesWithDetails (
+    val comment : String = ""
+) {
+	fun toFavoriteUIState() : FavoriteUIState {
+		return FavoriteUIState (
+					productId = productId,
+					dateAdded = dateAdded,
+					comment = comment
+				)
+	}
+}
+data class FavoriteWithDetails (
     @Embedded
-    val favoritesItem : FavoritesEntity,
+    val favoriteItem : FavoriteEntity,
     @Relation(
         parentColumn = "productId",
         entityColumn = "id"
