@@ -47,12 +47,11 @@ struct MainToolbarMenuButton : View {
     var viewModel : MercuryShopViewModel
     var appScreen : AppScreens
     var body : some View {
-        //@Bindable var viewModel : MercuryShopViewModel = mercuryViewModel
         Button(action: {
             viewModel.isMenuOpen = false
             viewModel.navigationPath.append(appScreen)
         }) {
-            Text(viewModel.currentScreen.description)
+            Text(appScreen.description)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
                 .padding(.horizontal, 15)

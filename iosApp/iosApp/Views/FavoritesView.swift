@@ -10,8 +10,10 @@ import SwiftUI
 struct FavoritesView: View {
     var viewModel : MercuryShopViewModel
     @Environment(\.screenSize) private var screenSize
+    //@State private var currentComment : String = ""
     var body: some View {
         if viewModel.isFavoritesOpen {
+            let colorDarkGray : Color = Color(uiColor: .darkGray)
             ZStack {
                 Color.black.opacity(0.4)
                     .contentShape(Rectangle())
@@ -35,7 +37,7 @@ struct FavoritesView: View {
                                     let priceDescr : String = product.priceDescr
                                     let quantityRounded = product.quantity.rounded(.towardZero)
                                     let quantityDescr : String = quantityRounded.formatted(.number.precision(.fractionLength(0)))
-                                    let commentTextField = TextField("", text: viewModel.bindFavoriteComment(favoriteUIState))
+                                    //currentComment = favoriteUIState.comment
                                     HStack(alignment: .center, spacing: 2) {
                                         AsyncImage(url: URL(string: product.image)) { image in
                                             image
@@ -48,13 +50,26 @@ struct FavoritesView: View {
                                         VStack(alignment: .center, spacing: 10) {
                                             Text(product.title)
                                             Text(product.descr)
-                                            commentTextField
-                                                //.textControlStyle()
                                         }
                                         .frame(maxWidth: .infinity)
+                                        DialogButton(action: { viewModel.isFavoriteCommentAlertOpen = true }, label: "...", width: 30, height: 30,
+                                            backgroundColor: .gray, foregroundColor: .black, borderColor: .darkGray, borderWidth: 1)
+                                        .popover(isPesented: viewModel.isFavoriteCommentAlertOpen, arrowEdge: .top) {
+                                            VStack(alignment: .center, spacing: 10) {
+                                                //let actionApplyFavoriteCommentChange : () -> Void = { viewModel.applyFavoriteCommentChange(productId : productId) }
+                                                TextField("", text: viewModel.bindFavoriteComment())
+                                                    .textControlStyle(stretchHorizontally : true)
+                                                HStack(alignment: .center, spacing: 10) {
+                                                    DialogButton( action: { viewModel.applyFavoriteCommentChange(productId : productId) }, label: "OK", width: 50, height: 30, backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)
+                                                    DialogButton(action: { viewModel.isFavoriteCommentAlertOpen = false }, label: "Cancel", width: 50, height: 30,
+                                                        backgroundColor: .gray, foregroundColor: .black, borderColor: .darkGray, borderWidth: 1)
+                                                }
+                                            }
+                                            .frame(width: screenSize.width / 2)
+                                            .padding(10)
+                                        }
                                         Text(priceDescr)
                                             .frame(width: screenSize.width / 8)
-                                        //Text(product.quantity.rounded(.towardZero).formatted(.number.precision(.fractionLength(0))))
                                         Text(quantityDescr)
                                             .frame(width: screenSize.width / 8)
                                     }

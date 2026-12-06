@@ -41,9 +41,9 @@ struct TextControlStyleViewModifier: ViewModifier {
     }
 }
 extension View {
-    func textControlStyle(height : CGFloat = 35, stretchHorizontally : Bool = false, padding : [EdgeSet : CGFloat] = [.horizontal : 8, .vertical : 4],
-            borderColor : Color = .gray, borderWidth : CGFloat = 1) -> some View {
-        modifier(TextControlStyleViewModifier(height : height, stretchHorizontally : stretchHorizontally, padding : padding, borderColor : borderColor,
+    func textControlStyle(width : CGFloat = 0, height : CGFloat = 35, stretchHorizontally : Bool = false,
+        padding : [EdgeSet : CGFloat] = [.horizontal : 8, .vertical : 4], borderColor : Color = .gray, borderWidth : CGFloat = 1) -> some View {
+        modifier(TextControlStyleViewModifier(width : width, height : height, stretchHorizontally : stretchHorizontally, padding : padding, borderColor : borderColor,
             borderWidth : borderWidth))
     }
 }

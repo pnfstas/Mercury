@@ -115,16 +115,6 @@ struct DialogButton<S : Shape> : View {
                         .font(font)
                 }
             }
-            /*
-            .padding(padding)
-            .frame(width: buttonWidth, height: height, alignment: alignment)
-            .background(
-                ZStack {
-                    shape.fill(backgroundColor)
-                    shape.stroke(borderColor, lineWidth: borderWidth)
-                }
-            )
-            */
         }
         .buttonStyle(.plain)
         .padding(padding)
