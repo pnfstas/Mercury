@@ -186,6 +186,7 @@ final class MercuryShopViewModel {
     var selectedOrderItem : OrderItemUIState? = nil
     var selectedFavoriteProduct : FavoriteUIState? = nil
     var currentFavoriteComment : String = ""
+    var editingFavoriteProductId : Int? = nil
     var isOrderEditable : Bool = false
     var isMenuOpen : Bool = false
     var isShoppingCartOpen : Bool = false
@@ -195,7 +196,7 @@ final class MercuryShopViewModel {
     }
     var isOrderItemsOpen : Bool = false
     var isFavoritesOpen : Bool = false
-    var isFavoriteCommentAlertOpen = false
+    //var isFavoriteCommentAlertOpen = false
     var deleteShoppingCartItemOpacity : CGFloat {
         get { return selectedCartItem != nil ? 1 : 0.5 }
     }
@@ -535,6 +536,20 @@ final class MercuryShopViewModel {
         }
         
     }
+    func beginEditFavorite(_ favoriteUIState : FavoriteUIState) {
+        self.editingFavoriteProductId = Int(favoriteUIState.productId)
+        self.currentFavoriteComment = favoriteUIState.comment
+    }
+    func bindIsFavoriteEditing(productId : Int) -> Binding<Bool> {
+        return Binding(
+            get: {
+                self.editingFavoriteProductId == productId
+            },
+            set: { newValue in
+                if !newValue { self.editingFavoriteProductId = nil }
+            }
+        )
+    }
     func bindFavoriteComment() -> Binding<String> {
         return Binding(
             get: {
@@ -548,7 +563,7 @@ final class MercuryShopViewModel {
     func applyFavoriteCommentChange(productId : Int) {
         Task {
             _ = try? await self.mercuryShopInteractor.updateFavoriteComment(productId : Int32(productId), comment : self.currentFavoriteComment)
-            self.isFavoriteCommentAlertOpen = false
+            self.editingFavoriteProductId = nil
         }
     }
 }

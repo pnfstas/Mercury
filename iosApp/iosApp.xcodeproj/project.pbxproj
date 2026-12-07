@@ -8,8 +8,11 @@
 
 /* Begin PBXFileReference section */
 		2E01B0E4304B16CB00180E17 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
+		2E03026230C6D109001B59E3 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E06A10D30514546003DA007 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E07B93F30B448B20067C09D /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
+		2E08EF5530C6CDB0009B2C89 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
+		2E0A9A1130C73E250052A02F /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E0E13E530C42F2D00A726B4 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E0F304530113C9100EC26A5 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E0F304630113C9100EC26A5 /* iosApp_copy.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp_copy.xcodeproj; sourceTree = "<group>"; };
@@ -18,6 +21,7 @@
 		2E0FDFF4309F130A0065D9F3 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E155E2E30AB2B0F0024B2FD /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E1AC06F30C3F96F00AB0BFF /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
+		2E1BB30630C69ADA00E42DED /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E1C046530A2ED1100E869A3 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E1DA785305143690060D2BC /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E24886C301152AB000DC9BF /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
@@ -197,6 +201,7 @@
 		2EEB581A30483F880087959C /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2EED0ACD30B472ED00D1972E /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2EEEAAFA30C2C06A00163AC7 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
+		2EF1336D30C6A60200A5814C /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2EF217B1309C83CA00264B69 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2EFB3BD230C42DFF007E3CD3 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		D956FD5E37CBEB87E7ABFAA6 /* Mercury.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mercury.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -293,6 +298,57 @@
 				README.md,
 				settings.gradle.kts,
 				shared/build.gradle.kts,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir_inlinable_functions/bodies.knb,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir_inlinable_functions/debugInfo.knd,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir_inlinable_functions/fileEntries.knf,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir_inlinable_functions/files.knf,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir_inlinable_functions/irDeclarations.knd,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir_inlinable_functions/signatures.knt,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir_inlinable_functions/strings.knt,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir_inlinable_functions/types.knt,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir/bodies.knb,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir/debugInfo.knd,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir/fileEntries.knf,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir/files.knf,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir/irDeclarations.knd,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir/signatures.knt,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir/strings.knt,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/ir/types.knt,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/module,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/00_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/01_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/02_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/03_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/04_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/05_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/06_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/07_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/08_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.dao/09_dao.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.database/0_database.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.database/1_database.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.database/2_database.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.database/3_database.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.database/4_database.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.database/5_database.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.entities/0_entities.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.entities/1_entities.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.entities/2_entities.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.entities/3_entities.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.data.local.entities/4_entities.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.di/0_di.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.di/1_di.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.ui/0_ui.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.ui/1_ui.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.ui/2_ui.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.ui/3_ui.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.ui/4_ui.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury.ui/5_ui.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury/0_mercury.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury/1_mercury.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury/2_mercury.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/linkdata/package_app.mercury/3_mercury.knm,
+				shared/build/classes/kotlin/iosArm64/main/klib/shared/default/manifest,
 				shared/build/classes/kotlin/iosX64/main/klib/shared/default/ir_inlinable_functions/bodies.knb,
 				shared/build/classes/kotlin/iosX64/main/klib/shared/default/ir_inlinable_functions/debugInfo.knd,
 				shared/build/classes/kotlin/iosX64/main/klib/shared/default/ir_inlinable_functions/fileEntries.knf,
@@ -348,6 +404,13 @@
 				"shared/build/generated/compose/resourceGenerator/assembledResources/iosSimulatorArm64Main/composeResources/app.mercury/drawable/compose-multiplatform.xml",
 				"shared/build/generated/compose/resourceGenerator/assembledResources/iosX64Main/composeResources/app.mercury/drawable/compose-multiplatform.xml",
 				"shared/build/generated/compose/resourceGenerator/preparedResources/commonMain/composeResources/drawable/compose-multiplatform.xml",
+				shared/build/generated/ksp/iosArm64/iosArm64Main/kotlin/app/mercury/data/local/dao/FavoritesDao_Impl.kt,
+				shared/build/generated/ksp/iosArm64/iosArm64Main/kotlin/app/mercury/data/local/dao/OrderItemsDao_Impl.kt,
+				shared/build/generated/ksp/iosArm64/iosArm64Main/kotlin/app/mercury/data/local/dao/OrdersDao_Impl.kt,
+				shared/build/generated/ksp/iosArm64/iosArm64Main/kotlin/app/mercury/data/local/dao/ProductsDao_Impl.kt,
+				shared/build/generated/ksp/iosArm64/iosArm64Main/kotlin/app/mercury/data/local/dao/ShoppingCartDao_Impl.kt,
+				shared/build/generated/ksp/iosArm64/iosArm64Main/kotlin/app/mercury/data/local/database/MercuryShopDatabase_Impl.kt,
+				shared/build/generated/ksp/iosArm64/iosArm64Main/kotlin/app/mercury/data/local/database/MercuryShopDatabaseConstructor.kt,
 				shared/build/generated/ksp/iosX64/iosX64Main/kotlin/app/mercury/data/local/dao/FavoritesDao_Impl.kt,
 				shared/build/generated/ksp/iosX64/iosX64Main/kotlin/app/mercury/data/local/dao/OrderItemsDao_Impl.kt,
 				shared/build/generated/ksp/iosX64/iosX64Main/kotlin/app/mercury/data/local/dao/OrdersDao_Impl.kt,
@@ -362,6 +425,39 @@
 				"shared/build/kotlin-multiplatform-resources/assemble-hierarchically/iosArm64ResolveSelfResources/composeResources/app.mercury/drawable/compose-multiplatform.xml",
 				"shared/build/kotlin-multiplatform-resources/assemble-hierarchically/iosSimulatorArm64ResolveSelfResources/composeResources/app.mercury/drawable/compose-multiplatform.xml",
 				"shared/build/kotlin-multiplatform-resources/assemble-hierarchically/iosX64ResolveSelfResources/composeResources/app.mercury/drawable/compose-multiplatform.xml",
+				shared/build/kspCaches/iosArm64/iosArm64Main/backups/kotlin/app/mercury/data/local/dao/FavoritesDao_Impl.kt,
+				shared/build/kspCaches/iosArm64/iosArm64Main/backups/kotlin/app/mercury/data/local/dao/OrderItemsDao_Impl.kt,
+				shared/build/kspCaches/iosArm64/iosArm64Main/backups/kotlin/app/mercury/data/local/dao/OrdersDao_Impl.kt,
+				shared/build/kspCaches/iosArm64/iosArm64Main/backups/kotlin/app/mercury/data/local/dao/ProductsDao_Impl.kt,
+				shared/build/kspCaches/iosArm64/iosArm64Main/backups/kotlin/app/mercury/data/local/dao/ShoppingCartDao_Impl.kt,
+				shared/build/kspCaches/iosArm64/iosArm64Main/backups/kotlin/app/mercury/data/local/database/MercuryShopDatabase_Impl.kt,
+				shared/build/kspCaches/iosArm64/iosArm64Main/backups/kotlin/app/mercury/data/local/database/MercuryShopDatabaseConstructor.kt,
+				shared/build/kspCaches/iosArm64/iosArm64Main/caches.uptodate,
+				shared/build/kspCaches/iosArm64/iosArm64Main/sealed,
+				shared/build/kspCaches/iosArm64/iosArm64Main/sourceToOutputs,
+				shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/counters.tab,
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/file-to-id.tab",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/file-to-id.tab_i",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/file-to-id.tab_i.len",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/file-to-id.tab.keystream",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/file-to-id.tab.keystream.len",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/file-to-id.tab.len",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/file-to-id.tab.values.at",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/id-to-file.tab",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/id-to-file.tab_i",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/id-to-file.tab_i.len",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/id-to-file.tab.keystream",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/id-to-file.tab.keystream.len",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/id-to-file.tab.len",
+				"shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/id-to-file.tab.values.at",
+				shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/lookups.tab,
+				shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/lookups.tab_i,
+				shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/lookups.tab_i.len,
+				shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/lookups.tab.keystream,
+				shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/lookups.tab.keystream.len,
+				shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/lookups.tab.len,
+				shared/build/kspCaches/iosArm64/iosArm64Main/symbolLookups/lookups.tab.values.at,
+				shared/build/kspCaches/iosArm64/iosArm64Main/symbols,
 				shared/build/kspCaches/iosX64/iosX64Main/backups/kotlin/app/mercury/data/local/dao/FavoritesDao_Impl.kt,
 				shared/build/kspCaches/iosX64/iosX64Main/backups/kotlin/app/mercury/data/local/dao/OrderItemsDao_Impl.kt,
 				shared/build/kspCaches/iosX64/iosX64Main/backups/kotlin/app/mercury/data/local/dao/OrdersDao_Impl.kt,
@@ -395,6 +491,15 @@
 				shared/build/kspCaches/iosX64/iosX64Main/symbolLookups/lookups.tab.len,
 				shared/build/kspCaches/iosX64/iosX64Main/symbolLookups/lookups.tab.values.at,
 				shared/build/kspCaches/iosX64/iosX64Main/symbols,
+				"shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/common-compiler-configuration.json",
+				"shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/compiler-environment.json",
+				shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/git.json,
+				"shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/gradle-environment.json",
+				shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/hardware.json,
+				shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/project.json,
+				"shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/skie-configuration.json",
+				"shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/specific-compiler-configuration.json",
+				shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/configuration.json,
 				"shared/build/skie/binaries/debugFramework/DEBUG/iosX64/analytics/common-compiler-configuration.json",
 				"shared/build/skie/binaries/debugFramework/DEBUG/iosX64/analytics/compiler-environment.json",
 				shared/build/skie/binaries/debugFramework/DEBUG/iosX64/analytics/git.json,
@@ -780,12 +885,27 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		2E0305B630C6D109001B59E3 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		2E06A3FE30514546003DA007 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
 		};
 		2E07BA2A30B448B20067C09D /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2E08F2A830C6CDB0009B2C89 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2E0A9D6430C73E250052A02F /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -832,6 +952,11 @@
 			sourceTree = "<group>";
 		};
 		2E1AC31830C3F96F00AB0BFF /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2E1BB57B30C69ADA00E42DED /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -1785,6 +1910,11 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		2EF136C030C6A60200A5814C /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		2EF21A12309C83CA00264B69 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
@@ -2033,16 +2163,8 @@
 					ProjectRef = 2E453B783011556A000E0AB6 /* iosApp.xcodeproj */;
 				},
 				{
-					ProductGroup = 2EC6CF5F307619A2004CC2E7 /* Products */;
-					ProjectRef = 2EC6CE8F307619A2004CC2E7 /* iosApp.xcodeproj */;
-				},
-				{
-					ProductGroup = 2EBEAF68306508B200710B38 /* Products */;
-					ProjectRef = 2EBEAE98306508B200710B38 /* iosApp.xcodeproj */;
-				},
-				{
-					ProductGroup = 2EBA56533053353B00025547 /* Products */;
-					ProjectRef = 2EBA525F3053353B00025547 /* iosApp.xcodeproj */;
+					ProductGroup = 2E0305B630C6D109001B59E3 /* Products */;
+					ProjectRef = 2E03026230C6D109001B59E3 /* iosApp.xcodeproj */;
 				},
 				{
 					ProductGroup = 2E453CB43011556A000E0AB6 /* Products */;
@@ -2051,6 +2173,18 @@
 				{
 					ProductGroup = 2E44D98F3094AE66005D98D5 /* Products */;
 					ProjectRef = 2E44D7363094AE66005D98D5 /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2EBA56533053353B00025547 /* Products */;
+					ProjectRef = 2EBA525F3053353B00025547 /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2EC6CF5F307619A2004CC2E7 /* Products */;
+					ProjectRef = 2EC6CE8F307619A2004CC2E7 /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2EBEAF68306508B200710B38 /* Products */;
+					ProjectRef = 2EBEAE98306508B200710B38 /* iosApp.xcodeproj */;
 				},
 				{
 					ProductGroup = 2E72F6D9303ACF20002CAB5F /* Products */;
@@ -2183,6 +2317,10 @@
 				{
 					ProductGroup = 2EC54DDE308CA4F100AFDD68 /* Products */;
 					ProjectRef = 2EC54D0E308CA4F100AFDD68 /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2E1BB57B30C69ADA00E42DED /* Products */;
+					ProjectRef = 2E1BB30630C69ADA00E42DED /* iosApp.xcodeproj */;
 				},
 				{
 					ProductGroup = 2EBB54113089E6D100D899EF /* Products */;
@@ -2433,6 +2571,10 @@
 					ProjectRef = 2E0E13E530C42F2D00A726B4 /* iosApp.xcodeproj */;
 				},
 				{
+					ProductGroup = 2EF136C030C6A60200A5814C /* Products */;
+					ProjectRef = 2EF1336D30C6A60200A5814C /* iosApp.xcodeproj */;
+				},
+				{
 					ProductGroup = 2E4E8B0A30BFFE5F0041F9AC /* Products */;
 					ProjectRef = 2E4E88A530BFFE5F0041F9AC /* iosApp.xcodeproj */;
 				},
@@ -2561,6 +2703,10 @@
 					ProjectRef = 2E8B2608305FA87D00A38929 /* iosApp.xcodeproj */;
 				},
 				{
+					ProductGroup = 2E0A9D6430C73E250052A02F /* Products */;
+					ProjectRef = 2E0A9A1130C73E250052A02F /* iosApp.xcodeproj */;
+				},
+				{
 					ProductGroup = 2EC73AA4306F8A4B0075B0E7 /* Products */;
 					ProjectRef = 2EC739D4306F8A4B0075B0E7 /* iosApp.xcodeproj */;
 				},
@@ -2571,6 +2717,10 @@
 				{
 					ProductGroup = 2EDA21A73051F4D900A78A5A /* Products */;
 					ProjectRef = 2EDA1DB73051F4D900A78A5A /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2E08F2A830C6CDB0009B2C89 /* Products */;
+					ProjectRef = 2E08EF5530C6CDB0009B2C89 /* iosApp.xcodeproj */;
 				},
 				{
 					ProductGroup = 2ECB7EF2309DEDDE00AF4FDB /* Products */;

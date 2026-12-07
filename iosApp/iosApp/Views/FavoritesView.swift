@@ -1,5 +1,5 @@
 //
-//  MainView.swift
+//  FavoritesView.swift
 //  iosApp
 //
 //  Created by Panferov Stanislav on 13.08.2026.
@@ -7,10 +7,34 @@
 
 import SwiftUI
 
+struct PopoverButtonStyleViewModifier : ViewModifier {
+    func body(content: Content) -> some View {
+        let colorDarkGray : Color = Color(uiColor: .darkGray)
+        content
+            .buttonStyle(.plain)
+            .frame(width: 50, height: 30)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 5)
+            .background(
+                ZStack {
+                    RoundedRectangle(cornerRadius: 4).fill(.gray)
+                    RoundedRectangle(cornerRadius: 4).stroke(colorDarkGray, lineWidth: 1)
+                }
+            )
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.black)
+            .font(.custom("Arial", size: 14).weight(.bold))
+    }
+}
+extension View {
+    func popoverButtonStyle() -> some View {
+        return modifier(PopoverButtonStyleViewModifier())
+    }
+}
+
 struct FavoritesView: View {
     var viewModel : MercuryShopViewModel
     @Environment(\.screenSize) private var screenSize
-    //@State private var currentComment : String = ""
     var body: some View {
         if viewModel.isFavoritesOpen {
             let colorDarkGray : Color = Color(uiColor: .darkGray)
@@ -31,13 +55,12 @@ struct FavoritesView: View {
                     ScrollView {
                         LazyVStack(alignment: .leading, spacing: 7) {
                             ForEach(viewModel.favoriteUIStates, id: \.productId) { favoriteUIState in
-                                let productId : Int = Int(truncating: NSNumber(value: favoriteUIState.productId))
+                                let productId : Int = Int(favoriteUIState.productId)
                                 let element : ProductUIStateItem? = viewModel.productUIStates.first { $0.id == productId }
                                 if let product = element?.uiState {
                                     let priceDescr : String = product.priceDescr
                                     let quantityRounded = product.quantity.rounded(.towardZero)
                                     let quantityDescr : String = quantityRounded.formatted(.number.precision(.fractionLength(0)))
-                                    //currentComment = favoriteUIState.comment
                                     HStack(alignment: .center, spacing: 2) {
                                         AsyncImage(url: URL(string: product.image)) { image in
                                             image
@@ -52,21 +75,22 @@ struct FavoritesView: View {
                                             Text(product.descr)
                                         }
                                         .frame(maxWidth: .infinity)
-                                        DialogButton(action: { viewModel.isFavoriteCommentAlertOpen = true }, label: "...", width: 30, height: 30,
-                                            backgroundColor: .gray, foregroundColor: .black, borderColor: .darkGray, borderWidth: 1)
-                                        .popover(isPesented: viewModel.isFavoriteCommentAlertOpen, arrowEdge: .top) {
+                                        DialogButton(action: { viewModel.beginEditFavorite(favoriteUIState) }, label: "...", width: 30, height: 30,
+                                            backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)
+                                        .popover(isPresented: viewModel.bindIsFavoriteEditing(productId: productId), arrowEdge: .top) {
                                             VStack(alignment: .center, spacing: 10) {
-                                                //let actionApplyFavoriteCommentChange : () -> Void = { viewModel.applyFavoriteCommentChange(productId : productId) }
                                                 TextField("", text: viewModel.bindFavoriteComment())
-                                                    .textControlStyle(stretchHorizontally : true)
+                                                    .textFieldStyle(.roundedBorder)
+                                                    //.textControlStyle(stretchHorizontally : true)
                                                 HStack(alignment: .center, spacing: 10) {
-                                                    DialogButton( action: { viewModel.applyFavoriteCommentChange(productId : productId) }, label: "OK", width: 50, height: 30, backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)
-                                                    DialogButton(action: { viewModel.isFavoriteCommentAlertOpen = false }, label: "Cancel", width: 50, height: 30,
-                                                        backgroundColor: .gray, foregroundColor: .black, borderColor: .darkGray, borderWidth: 1)
+                                                     DialogButton( action: { viewModel.applyFavoriteCommentChange(productId : productId) }, label: "OK", width: 70, height: 30, backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)
+                                                     DialogButton( action: { viewModel.editingFavoriteProductId = nil }, label: "Cancel", width: 70, height: 30, backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)
                                                 }
                                             }
                                             .frame(width: screenSize.width / 2)
                                             .padding(10)
+                                            .presentationBackground(.cyan)
+                                            .presentationCompactAdaptation(.popover)
                                         }
                                         Text(priceDescr)
                                             .frame(width: screenSize.width / 8)
@@ -90,7 +114,7 @@ struct FavoritesView: View {
                     .safeAreaInset(edge: .top) {
                         ControlGroup {
                             DialogButton(action: { viewModel.removeProductFromFavorites() }, label: "Удалить", width: 100, height: 30, backgroundColor: .clear, foregroundColor: .black, borderColor: .main, borderWidth: 1, opacity: viewModel.removeProductFromFavoritesOpacity)
-                            DialogButton(action: { viewModel.deleteAllShoppingCartItems() }, label: "Очистить", width: 100, height: 30, backgroundColor: .clear, foregroundColor: .black, borderColor: .main, borderWidth: 1, opacity: viewModel.removeAllFromFavoritesOpacity)
+                            DialogButton(action: { viewModel.removeAllFromFavorites() }, label: "Очистить", width: 100, height: 30, backgroundColor: .clear, foregroundColor: .black, borderColor: .main, borderWidth: 1, opacity: viewModel.removeAllFromFavoritesOpacity)
                         }
                         .frame(maxWidth: .infinity)
                         .background(.menu)

@@ -14,7 +14,7 @@ extension EdgeInsets : MarginAndPaddingValues {}
 
 extension View {
     @ViewBuilder
-    func padding(_ value : MarginAndPaddingValues) -> some View {
+    func paddingValues(_ value : MarginAndPaddingValues) -> some View {
         switch value {
         case let insets as EdgeInsets:
             self.padding(insets)
@@ -25,7 +25,7 @@ extension View {
         }
     }
     @ViewBuilder
-    func contentMargins(_ value : MarginAndPaddingValues) -> some View {
+    func marginValues(_ value : MarginAndPaddingValues) -> some View {
         switch value {
         case let insets as EdgeInsets:
             self.contentMargins(.all, insets, for: .automatic)
@@ -37,7 +37,7 @@ extension View {
     }
 }
 
-struct DialogButton<S : Shape> : View {
+struct DialogButton : View {
     let action : () -> Void
     let label : String?
     let image : String?
@@ -47,7 +47,7 @@ struct DialogButton<S : Shape> : View {
     let padding : MarginAndPaddingValues
     let contentMargins : MarginAndPaddingValues
     let alignment : Alignment
-    let shape : S
+    let shape : AnyShape
     let backgroundColor : Color
     let foregroundColor : Color
     let borderColor : Color
@@ -68,7 +68,7 @@ struct DialogButton<S : Shape> : View {
         padding : MarginAndPaddingValues = Self.defaultPadding,
         contentMargins : MarginAndPaddingValues = CGFloat(0),
         alignment : Alignment = .center,
-        shape : S = RoundedRectangle(cornerRadius: 8),
+        shape : AnyShape = AnyShape(RoundedRectangle(cornerRadius: 8)),
         backgroundColor : Color = .main,
         foregroundColor : Color = .white,
         borderColor : Color = .main,
@@ -117,9 +117,9 @@ struct DialogButton<S : Shape> : View {
             }
         }
         .buttonStyle(.plain)
-        .padding(padding)
+        .paddingValues(padding)
         .frame(width: buttonWidth, height: height, alignment: alignment)
-        .contentMargins(contentMargins)
+        .marginValues(contentMargins)
         .opacity(opacity)
         .background(
             ZStack {
