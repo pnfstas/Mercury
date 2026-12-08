@@ -17,24 +17,27 @@ struct TextControlStyleViewModifier: ViewModifier {
     var height : CGFloat = 35
     var stretchHorizontally : Bool = false
     var padding : [EdgeSet : CGFloat] = [.horizontal : 8, .vertical : 4]
+    var backgroundColor : Color? = nil
     var borderColor : Color = .gray
     var borderWidth : CGFloat = 1
     func body(content: Content) -> some View {
-        Group {
-            if stretchHorizontally {
-                content
+        content
+            .if(stretchHorizontally) { curContent in
+                curContent
                     .frame(maxWidth: .infinity, alignment: .leading)
+            } else: { curContent in
+                curContent
+                    .if(width > 0) { curContent in
+                        curContent
+                            .frame(width: width)
+                    }
             }
-            else if width > 0 {
-                content
-                    .frame(width: width)
-            }
-            else {
-                content
-            }
-        }
-        .frame(height: height)
         .textFieldStyle(.plain)
+        .frame(height: height)
+        .if(backgroundColor != nil) { curContent in
+            curContent
+                .background(backgroundColor)
+        }
         .padding(.horizontal, padding[.horizontal])
         .padding(.vertical, padding[.vertical])
         .border(borderColor, width: borderWidth)

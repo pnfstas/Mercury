@@ -81,7 +81,7 @@ struct FavoritesView: View {
                                             VStack(alignment: .center, spacing: 10) {
                                                 TextField("", text: viewModel.bindFavoriteComment())
                                                     .textFieldStyle(.roundedBorder)
-                                                    //.textControlStyle(stretchHorizontally : true)
+                                                    //.textControlStyle()
                                                 HStack(alignment: .center, spacing: 10) {
                                                      DialogButton( action: { viewModel.applyFavoriteCommentChange(productId : productId) }, label: "OK", width: 70, height: 30, backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)
                                                      DialogButton( action: { viewModel.editingFavoriteProductId = nil }, label: "Cancel", width: 70, height: 30, backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)

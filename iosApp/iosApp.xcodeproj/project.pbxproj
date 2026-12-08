@@ -75,12 +75,14 @@
 		2E6DB36830A47C180072DA9B /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E71E5653045A8A200278F2C /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E72F629303ACF20002CAB5F /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
+		2E74E5DA30C7EA05004A7E3F /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E77FB6E30B0F14000963088 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E7941E03031BE07007DE2A1 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E7AC0B830B97C920007BC74 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E7D9F0E30BC309500C01A99 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E7FC3A33053FC9F004F6CA5 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E81D45130B5A2B7002432A8 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
+		2E8237B730C81541006F8465 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E82E6403051FF7500A8F169 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E840E16304D4142001A3A23 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2E88C7C730121A52008A7446 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
@@ -190,6 +192,7 @@
 		2ED251053052B704001DDBA9 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2ED6210F3046B9B8007EE001 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2EDA1DB73051F4D900A78A5A /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
+		2EDA81AD30C81C1400126205 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2EDAB9133052AD26001FAD71 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2EDB3BD430639C56000DE016 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
 		2EDF55A930212CE600AC8391 /* iosApp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = iosApp.xcodeproj; sourceTree = "<group>"; };
@@ -496,6 +499,7 @@
 				shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/git.json,
 				"shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/gradle-environment.json",
 				shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/hardware.json,
+				shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/modules.json,
 				shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/project.json,
 				"shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/skie-configuration.json",
 				"shared/build/skie/binaries/debugFramework/DEBUG/iosArm64/analytics/specific-compiler-configuration.json",
@@ -1262,6 +1266,11 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		2E74E92D30C7EA05004A7E3F /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		2E77FDA230B0F14000963088 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
@@ -1288,6 +1297,11 @@
 			sourceTree = "<group>";
 		};
 		2E81D59330B5A2B7002432A8 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2E823B0A30C81541006F8465 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -1855,6 +1869,11 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		2EDA850030C81C1400126205 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		2EDABD023052AD26001FAD71 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
@@ -2139,6 +2158,10 @@
 					ProjectRef = 2E6DB36830A47C180072DA9B /* iosApp.xcodeproj */;
 				},
 				{
+					ProductGroup = 2E74E92D30C7EA05004A7E3F /* Products */;
+					ProjectRef = 2E74E5DA30C7EA05004A7E3F /* iosApp.xcodeproj */;
+				},
+				{
 					ProductGroup = 2E1C06C630A2ED1100E869A3 /* Products */;
 					ProjectRef = 2E1C046530A2ED1100E869A3 /* iosApp.xcodeproj */;
 				},
@@ -2167,24 +2190,24 @@
 					ProjectRef = 2E03026230C6D109001B59E3 /* iosApp.xcodeproj */;
 				},
 				{
-					ProductGroup = 2E453CB43011556A000E0AB6 /* Products */;
-					ProjectRef = 2E4533773011556A000E0AB6 /* iosApp.xcodeproj */;
-				},
-				{
-					ProductGroup = 2E44D98F3094AE66005D98D5 /* Products */;
-					ProjectRef = 2E44D7363094AE66005D98D5 /* iosApp.xcodeproj */;
-				},
-				{
-					ProductGroup = 2EBA56533053353B00025547 /* Products */;
-					ProjectRef = 2EBA525F3053353B00025547 /* iosApp.xcodeproj */;
-				},
-				{
 					ProductGroup = 2EC6CF5F307619A2004CC2E7 /* Products */;
 					ProjectRef = 2EC6CE8F307619A2004CC2E7 /* iosApp.xcodeproj */;
 				},
 				{
 					ProductGroup = 2EBEAF68306508B200710B38 /* Products */;
 					ProjectRef = 2EBEAE98306508B200710B38 /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2EBA56533053353B00025547 /* Products */;
+					ProjectRef = 2EBA525F3053353B00025547 /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2E453CB43011556A000E0AB6 /* Products */;
+					ProjectRef = 2E4533773011556A000E0AB6 /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2E44D98F3094AE66005D98D5 /* Products */;
+					ProjectRef = 2E44D7363094AE66005D98D5 /* iosApp.xcodeproj */;
 				},
 				{
 					ProductGroup = 2E72F6D9303ACF20002CAB5F /* Products */;
@@ -2393,6 +2416,10 @@
 				{
 					ProductGroup = 2E24F7FD30115CE100A62C0B /* Products */;
 					ProjectRef = 2E24EE5030115CE100A62C0B /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2EDA850030C81C1400126205 /* Products */;
+					ProjectRef = 2EDA81AD30C81C1400126205 /* iosApp.xcodeproj */;
 				},
 				{
 					ProductGroup = 2EA51147307A345200421E34 /* Products */;
@@ -2741,6 +2768,10 @@
 				{
 					ProductGroup = 2EB0F81A30B82BF800D5567F /* Products */;
 					ProjectRef = 2EB0F5B530B82BF800D5567F /* iosApp.xcodeproj */;
+				},
+				{
+					ProductGroup = 2E823B0A30C81541006F8465 /* Products */;
+					ProjectRef = 2E8237B730C81541006F8465 /* iosApp.xcodeproj */;
 				},
 				{
 					ProductGroup = 2ECAD5A93079059800F225A7 /* Products */;

@@ -60,6 +60,41 @@ struct ContentView: View {
      }
 }
 extension View {
+    @ViewBuilder
+    func `if`<TrueContent : View, FalseContent : View>(_ ifPredicate : @autoclosure () -> Bool, @ViewBuilder _ transform: (Self) -> TrueContent,
+        else_if elsePredicate : @autoclosure () -> Bool, @ViewBuilder else elseTransform: (Self) -> FalseContent ) -> some View
+    {
+        if ifPredicate() {
+            transform(self)
+        }
+        else if elsePredicate() {
+            elseTransform(self)
+        }
+        else {
+            self
+        }
+    }
+    @ViewBuilder
+    func `if`<TrueContent : View, FalseContent : View>(_ predicate : @autoclosure () -> Bool, @ViewBuilder _ transform: (Self) -> TrueContent,
+        @ViewBuilder else elseTransform: (Self) -> FalseContent ) -> some View
+    {
+        if predicate() {
+            transform(self)
+        }
+        else {
+            elseTransform(self)
+        }
+    }
+    @ViewBuilder
+    func `if`<TrueContent : View>(_ predicate : @autoclosure () -> Bool, @ViewBuilder _ transform: (Self) -> TrueContent) -> some View
+    {
+        if predicate() {
+            transform(self)
+        }
+        else {
+            self
+        }
+    }
     func screenWidthPortion(_ persent : CGFloat) -> CGFloat {
         let scene : UIWindowScene? = UIApplication.shared.connectedScenes.first as? UIWindowScene
         guard let windowScene = scene else { return 0 }
