@@ -22,22 +22,11 @@ struct TextControlStyleViewModifier: ViewModifier {
     var borderWidth : CGFloat = 1
     func body(content: Content) -> some View {
         content
-            .if(stretchHorizontally) { curContent in
-                curContent
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            } else: { curContent in
-                curContent
-                    .if(width > 0) { curContent in
-                        curContent
-                            .frame(width: width)
-                    }
-            }
+            .if(stretchHorizontally) { $0.frame(maxWidth: .infinity, alignment: .leading) }
+            .elseIf(width > 0) { $0.frame(width: width) }
         .textFieldStyle(.plain)
         .frame(height: height)
-        .if(backgroundColor != nil) { curContent in
-            curContent
-                .background(backgroundColor)
-        }
+        .if(backgroundColor != nil) { $0.background(backgroundColor) }
         .padding(.horizontal, padding[.horizontal])
         .padding(.vertical, padding[.vertical])
         .border(borderColor, width: borderWidth)
