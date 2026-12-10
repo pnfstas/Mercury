@@ -18,24 +18,25 @@ struct TextControlStyleViewModifier: ViewModifier {
     var stretchHorizontally : Bool = false
     var padding : [EdgeSet : CGFloat] = [.horizontal : 8, .vertical : 4]
     var backgroundColor : Color? = nil
-    var borderColor : Color = .gray
+    var borderColor : Color = .borderDefault
     var borderWidth : CGFloat = 1
     func body(content: Content) -> some View {
         content
+            .textFieldStyle(.plain)
+            .padding(.horizontal, padding[.horizontal])
+            .padding(.vertical, padding[.vertical])
+            .frame(height: height)
             .if(stretchHorizontally) { $0.frame(maxWidth: .infinity, alignment: .leading) }
             .elseIf(width > 0) { $0.frame(width: width) }
-        .textFieldStyle(.plain)
-        .frame(height: height)
-        .if(backgroundColor != nil) { $0.background(backgroundColor) }
-        .padding(.horizontal, padding[.horizontal])
-        .padding(.vertical, padding[.vertical])
-        .border(borderColor, width: borderWidth)
+            .if(backgroundColor != nil) { $0.background(backgroundColor) }
+            .border(borderColor, width: borderWidth)
     }
 }
 extension View {
     func textControlStyle(width : CGFloat = 0, height : CGFloat = 35, stretchHorizontally : Bool = false,
-        padding : [EdgeSet : CGFloat] = [.horizontal : 8, .vertical : 4], borderColor : Color = .gray, borderWidth : CGFloat = 1) -> some View {
-        modifier(TextControlStyleViewModifier(width : width, height : height, stretchHorizontally : stretchHorizontally, padding : padding, borderColor : borderColor,
-            borderWidth : borderWidth))
+        padding : [EdgeSet : CGFloat] = [.horizontal : 8, .vertical : 4], backgroundColor : Color? = nil,
+        borderColor : Color = .borderDefault, borderWidth : CGFloat = 1) -> some View {
+            modifier(TextControlStyleViewModifier(width : width, height : height, stretchHorizontally : stretchHorizontally, padding : padding,
+                backgroundColor : backgroundColor, borderColor : borderColor, borderWidth : borderWidth))
     }
 }

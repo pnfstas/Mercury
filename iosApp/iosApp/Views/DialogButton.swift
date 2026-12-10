@@ -69,9 +69,9 @@ struct DialogButton : View {
         contentMargins : MarginAndPaddingValues = CGFloat(0),
         alignment : Alignment = .center,
         shape : AnyShape = AnyShape(RoundedRectangle(cornerRadius: 8)),
-        backgroundColor : Color = .main,
-        foregroundColor : Color = .white,
-        borderColor : Color = .main,
+        backgroundColor : Color = .buttonDefault,
+        foregroundColor : Color = .black,
+        borderColor : Color = .buttonDefault,
         borderWidth : CGFloat = 0.0,
         opacity : CGFloat = 1.0,
         font : Font = Font.custom("Arial", size: 14).weight(.bold)
@@ -117,15 +117,15 @@ struct DialogButton : View {
             }
         }
         .buttonStyle(.plain)
+        .marginValues(contentMargins)
         .paddingValues(padding)
         .frame(width: buttonWidth, height: height, alignment: alignment)
-        .marginValues(contentMargins)
-        .opacity(opacity)
         .background(
             ZStack {
                 shape.fill(backgroundColor)
                 shape.stroke(borderColor, lineWidth: borderWidth)
             }
         )
+        .opacity(opacity)
     }
 }

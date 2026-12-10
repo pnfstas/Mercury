@@ -83,8 +83,8 @@ struct ShoppingCartView: View {
                         .controlGroupStyle(.navigation)
                     }
                     HStack(alignment: .center, spacing: 20) {
-                        DialogButton(action: { viewModel.createOrder() }, label: "Сформировать заказ", width: screenSize.width / 3,
-                            opacity: createOrderButtonOpacity)
+                        DialogButton(action: { viewModel.createOrder() }, label: "Сформировать заказ", width: screenSize.width / 3, height: 40,
+                            backgroundColor: .main, foregroundColor: .white, borderColor: .main, borderWidth: 1, opacity: createOrderButtonOpacity)
                     }
                     .frame(maxWidth: .infinity)
                 }

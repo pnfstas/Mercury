@@ -9,7 +9,6 @@ import SwiftUI
 
 struct PopoverButtonStyleViewModifier : ViewModifier {
     func body(content: Content) -> some View {
-        let colorDarkGray : Color = Color(uiColor: .darkGray)
         content
             .buttonStyle(.plain)
             .frame(width: 50, height: 30)
@@ -17,8 +16,8 @@ struct PopoverButtonStyleViewModifier : ViewModifier {
             .padding(.vertical, 5)
             .background(
                 ZStack {
-                    RoundedRectangle(cornerRadius: 4).fill(.gray)
-                    RoundedRectangle(cornerRadius: 4).stroke(colorDarkGray, lineWidth: 1)
+                    RoundedRectangle(cornerRadius: 4).fill(.buttonDefault)
+                    RoundedRectangle(cornerRadius: 4).stroke(.borderDefault, lineWidth: 1)
                 }
             )
             .multilineTextAlignment(.center)
@@ -37,7 +36,6 @@ struct FavoritesView: View {
     @Environment(\.screenSize) private var screenSize
     var body: some View {
         if viewModel.isFavoritesOpen {
-            let colorDarkGray : Color = Color(uiColor: .darkGray)
             ZStack {
                 Color.black.opacity(0.4)
                     .contentShape(Rectangle())
@@ -76,20 +74,25 @@ struct FavoritesView: View {
                                         }
                                         .frame(maxWidth: .infinity)
                                         DialogButton(action: { viewModel.beginEditFavorite(favoriteUIState) }, label: "...", width: 30, height: 30,
-                                            backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)
+                                            backgroundColor: .buttonDefault, foregroundColor: .black, borderColor: .borderDefault, borderWidth: 1)
                                         .popover(isPresented: viewModel.bindIsFavoriteEditing(productId: productId), arrowEdge: .top) {
                                             VStack(alignment: .center, spacing: 10) {
                                                 TextField("", text: viewModel.bindFavoriteComment())
-                                                    //.textFieldStyle(.roundedBorder)
-                                                    .textControlStyle()
+                                                    .textControlStyle(backgroundColor : Color(uiColor: .white))
                                                 HStack(alignment: .center, spacing: 10) {
-                                                     DialogButton( action: { viewModel.applyFavoriteCommentChange(productId : productId) }, label: "OK", width: 70, height: 30, backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)
-                                                     DialogButton( action: { viewModel.editingFavoriteProductId = nil }, label: "Cancel", width: 70, height: 30, backgroundColor: .gray, foregroundColor: .black, borderColor: colorDarkGray, borderWidth: 1)
+                                                    DialogButton( action: { viewModel.applyFavoriteCommentChange(productId : productId) }, label: "OK",
+                                                        width: 70, height: 30, backgroundColor: .buttonDefault, foregroundColor: .black, borderColor: .buttonDefault,
+                                                        borderWidth: 1)
+                                                    DialogButton( action: { viewModel.editingFavoriteProductId = nil }, label: "Cancel", width: 70, height: 30, backgroundColor: .buttonDefault, foregroundColor: .black, borderColor: .buttonDefault, borderWidth: 1)
                                                 }
                                             }
-                                            .frame(width: screenSize.width / 2)
                                             .padding(10)
-                                            .presentationBackground(.cyan)
+                                            .frame(width: screenSize.width / 2, height: 120)
+                                            .background {
+                                                Rectangle()
+                                                    .fill(.modalDefault)
+                                                    .ignoresSafeArea()
+                                            }
                                             .presentationCompactAdaptation(.popover)
                                         }
                                         Text(priceDescr)
