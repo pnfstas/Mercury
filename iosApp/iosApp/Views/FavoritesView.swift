@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import shared
 
 struct PopoverButtonStyleViewModifier : ViewModifier {
     func body(content: Content) -> some View {
@@ -28,6 +29,13 @@ struct PopoverButtonStyleViewModifier : ViewModifier {
 extension View {
     func popoverButtonStyle() -> some View {
         return modifier(PopoverButtonStyleViewModifier())
+    }
+}
+
+struct EditFavoriteButtonAnchorKey : PreferenceKey {
+    static var defaultValue : [Int : Anchor<CGRect>] = [:]
+    static func reduce(value: inout [Int : Anchor<CGRect>], nextValue: () -> [Int : Anchor<CGRect>]) {
+        return value.merge(nextValue(), uniquingKeysWith: { $1 })
     }
 }
 
@@ -73,27 +81,10 @@ struct FavoritesView: View {
                                             Text(product.descr)
                                         }
                                         .frame(maxWidth: .infinity)
-                                        DialogButton(action: { viewModel.beginEditFavorite(favoriteUIState) }, label: "...", width: 30, height: 30,
+                                        DialogButton(action: { viewModel.editingFavorite = favoriteUIState }, label: "...", width: 30, height: 30,
                                             backgroundColor: .buttonDefault, foregroundColor: .black, borderColor: .borderDefault, borderWidth: 1)
-                                        .popover(isPresented: viewModel.bindIsFavoriteEditing(productId: productId), arrowEdge: .top) {
-                                            VStack(alignment: .center, spacing: 10) {
-                                                TextField("", text: viewModel.bindFavoriteComment())
-                                                    .textControlStyle(backgroundColor : Color(uiColor: .white))
-                                                HStack(alignment: .center, spacing: 10) {
-                                                    DialogButton( action: { viewModel.applyFavoriteCommentChange(productId : productId) }, label: "OK",
-                                                        width: 70, height: 30, backgroundColor: .buttonDefault, foregroundColor: .black, borderColor: .buttonDefault,
-                                                        borderWidth: 1)
-                                                    DialogButton( action: { viewModel.editingFavoriteProductId = nil }, label: "Cancel", width: 70, height: 30, backgroundColor: .buttonDefault, foregroundColor: .black, borderColor: .buttonDefault, borderWidth: 1)
-                                                }
-                                            }
-                                            .padding(10)
-                                            .frame(width: screenSize.width / 2, height: 120)
-                                            .background {
-                                                Rectangle()
-                                                    .fill(.modalDefault)
-                                                    .ignoresSafeArea()
-                                            }
-                                            .presentationCompactAdaptation(.popover)
+                                        .anchorPreference(key: EditFavoriteButtonAnchorKey.self, value: .bounds) { anchor in
+                                            [productId : anchor]
                                         }
                                         Text(priceDescr)
                                             .frame(width: screenSize.width / 8)
@@ -110,6 +101,39 @@ struct FavoritesView: View {
                                 }
                             }
                         }
+                        /*
+                        .overlayPreferenceValue(EditFavoriteButtonAnchorKey.self) { anchors in
+                            if let editingFavorite = viewModel.editingFavorite {
+                                GeometryReader { proxy in
+                                    let anchor = anchors[Int(editingFavorite.productId)] ?? Anchor<CGRect>()
+                                    let rect = proxy[anchor]
+                                    Color.clear
+                                        .position(x: rect.midX, y: rect.midY)
+                                        .frame(width: rect.width, height: rect.height)
+                                        .popover(item: viewModel.bindEditingFavorite(), arrowEdge: .top) { favoriteUIState in
+                                            VStack(alignment: .center, spacing: 10) {
+                                                TextField("", text: viewModel.bindFavoriteComment())
+                                                    .textControlStyle(backgroundColor : Color(uiColor: .white))
+                                                HStack(alignment: .center, spacing: 10) {
+                                                    DialogButton( action: { viewModel.applyFavoriteEditing() }, label: "OK", width: 70, height: 30,
+                                                                  backgroundColor: .buttonDefault, foregroundColor: .black, borderColor: .buttonDefault, borderWidth: 1)
+                                                    DialogButton( action: { viewModel.editingFavorite = nil }, label: "Cancel", width: 70, height: 30, backgroundColor: .buttonDefault, foregroundColor: .black, borderColor: .buttonDefault, borderWidth: 1)
+                                                }
+                                            }
+                                            .padding(10)
+                                            .frame(width: screenSize.width / 2, height: 120)
+                                            .background {
+                                                Rectangle()
+                                                    .fill(.modalDefault)
+                                                    .ignoresSafeArea()
+                                            }
+                                            .presentationCompactAdaptation(.popover)
+                                            .presentationCornerRadius(8)
+                                        }
+                                }
+                            }
+                        }
+                        */
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .scrollIndicators(.visible, axes: .vertical)

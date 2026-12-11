@@ -255,8 +255,10 @@ class MercuryShopInteractor(private val mercuryShopRepository: MercuryShopReposi
 		val count : Int = mercuryShopRepository.favoritesDao.deleteAll()
 		return count
 	}
-	suspend fun updateFavoriteComment(productId : Int, comment : String) : Int {
-		val count : Int = mercuryShopRepository.favoritesDao.updateComment(productId = productId, comment = comment)
+	suspend fun updateFavoriteComment(favoriteUIState : FavoriteUIState?) : Int {
+		val count : Int = favoriteUIState?.let {
+			mercuryShopRepository.favoritesDao.updateComment(productId = it.productId, comment = it.comment)
+		} ?: 0
 		return count
 	}
 }

@@ -148,7 +148,20 @@ extension OrderItemUIState {
         }
 }
 
-//typealias ProductUIStateTuple = (productId : Int, uiState : ProductUIState)
+extension FavoriteUIState : @retroactive Identifiable {
+    public var id : Int32 {
+        self.productId
+    }
+    func `with`(
+        productId : Int32? = nil,
+        dateAdded : Kotlinx_datetimeLocalDateTime? = nil,
+        comment : String = "") -> FavoriteUIState {
+            return self.doCopy(
+                productId : productId ?? self.productId,
+                dateAdded : dateAdded ?? self.dateAdded,
+                comment : !comment.isEmpty ? comment : self.comment)
+        }
+}
 
 struct ProductUIStateItem : Identifiable, Equatable {
     let id : Int
@@ -179,14 +192,13 @@ final class MercuryShopViewModel {
             self.isOrderEditable = currentOrder.id == 0
         }
     }
+    var editingFavorite : FavoriteUIState? = nil
     var selectedProduct : ProductUIStateItem? = nil
     var searchedProduct : ProductUIStateItem? = nil
     var selectedCartItem : ShoppingCartUIState? = nil
     var selectedOrder : OrderUIState? = nil
     var selectedOrderItem : OrderItemUIState? = nil
     var selectedFavoriteProduct : FavoriteUIState? = nil
-    var currentFavoriteComment : String = ""
-    var editingFavoriteProductId : Int? = nil
     var isOrderEditable : Bool = false
     var isMenuOpen : Bool = false
     var isShoppingCartOpen : Bool = false
@@ -196,7 +208,6 @@ final class MercuryShopViewModel {
     }
     var isOrderItemsOpen : Bool = false
     var isFavoritesOpen : Bool = false
-    //var isFavoriteCommentAlertOpen = false
     var deleteShoppingCartItemOpacity : CGFloat {
         get { return selectedCartItem != nil ? 1 : 0.5 }
     }
@@ -536,34 +547,32 @@ final class MercuryShopViewModel {
         }
         
     }
-    func beginEditFavorite(_ favoriteUIState : FavoriteUIState) {
-        self.editingFavoriteProductId = Int(favoriteUIState.productId)
-        self.currentFavoriteComment = favoriteUIState.comment
-    }
-    func bindIsFavoriteEditing(productId : Int) -> Binding<Bool> {
+    func bindEditingFavorite() -> Binding<FavoriteUIState?> {
         return Binding(
             get: {
-                self.editingFavoriteProductId == productId
+                self.editingFavorite
             },
             set: { newValue in
-                if !newValue { self.editingFavoriteProductId = nil }
+                self.editingFavorite = newValue
             }
         )
     }
     func bindFavoriteComment() -> Binding<String> {
         return Binding(
             get: {
-                self.currentFavoriteComment
+                self.editingFavorite?.comment ?? ""
             },
             set: { newValue in
-                self.currentFavoriteComment = newValue
+                if let curEditingFavorite = self.editingFavorite {
+                    self.editingFavorite = curEditingFavorite.with(comment: newValue)
+                }
             }
         )
     }
-    func applyFavoriteCommentChange(productId : Int) {
+    func applyFavoriteEditing() {
         Task {
-            _ = try? await self.mercuryShopInteractor.updateFavoriteComment(productId : Int32(productId), comment : self.currentFavoriteComment)
-            self.editingFavoriteProductId = nil
+            _ = try? await self.mercuryShopInteractor.updateFavoriteComment(favoriteUIState : self.editingFavorite)
+            self.editingFavorite = nil
         }
     }
 }
