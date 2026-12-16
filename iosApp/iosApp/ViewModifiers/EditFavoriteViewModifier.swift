@@ -23,11 +23,16 @@ struct PopoverBackgroundShape : Shape {
         let arrowStartPoint : CGPoint = CGPoint(x: popoverRect.midX - arrowWidth / 2, y: popoverRect.minY)
         let arrowEdgePoint : CGPoint = CGPoint(x: popoverRect.midX, y: rect.minY - arrowHeight)
         let arrowEndPoint : CGPoint = CGPoint(x: popoverRect.midX + arrowWidth / 2, y: popoverRect.minY)
-        var path : Path = Path(roundedRect: popoverRect, cornerRadius: cornerRadius)
-        path.move(to: arrowStartPoint)
-        path.addLine(to: arrowEdgePoint)
-        path.addLine(to: arrowEndPoint)
-        return path
+        var pathRoundedRect : Path = Path(roundedRect: popoverRect, cornerRadius: cornerRadius)
+        var pathTriangle : Path = {
+            var path : Path = Path()
+            path.move(to: arrowStartPoint)
+            path.addLine(to: arrowEdgePoint)
+            path.addLine(to: arrowEndPoint)
+            path.closeSubpath()
+            return path
+        }()
+        return pathRoundedRect.union(pathTriangle)
     }
 }
 
